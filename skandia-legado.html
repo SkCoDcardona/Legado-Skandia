@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skandia Legado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F6F3EE; --cream2:#EDE9E1; --ink:#18140F; --ink2:#3A342C; --ink3:#7A7068;
+  --gold:#C49A3C; --gold2:#E8D5A0; --gold3:#F5EDD8;
+  --green:#1E4D10; --green2:#D6EAC8;
+  --raiz:#2D6A4F;    --raiz-bg:#D8F0E6;
+  --ancla:#1B4F8A;   --ancla-bg:#D6E8F8;
+  --impulso:#B5451B; --impulso-bg:#FAE5D8;
+  --cima:#6B2FA0;    --cima-bg:#EDE0FA;
+  --bd:rgba(24,20,15,.10); --r:5px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fadeIn .45s ease both;}
+.screen.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;display:none;align-items:center;justify-content:space-between;padding:13px 24px;background:rgba(246,243,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);}
+#nav.show{display:flex;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;}
+.nav-brand span{color:var(--gold);}
+.nav-step{font-size:11px;color:var(--ink3);}
+.nav-badge{font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;display:none;}
+.has-nav{padding-top:58px;}
+
+/* ══════════════════════════════════════
+   SEGURO DE VIDA — Cross-sell screen
+══════════════════════════════════════ */
+#s-seguro {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-y: auto;
+}
+.seg-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.seg-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,154,60,.09) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 5% 90%,  rgba(45,106,79,.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 95% 85%, rgba(27,79,138,.05) 0%, transparent 55%),
+    var(--cream);
+}
+.seg-grain {
+  position: absolute; inset: 0; opacity: .018;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.seg-line-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(196,154,60,.4) 35%, rgba(196,154,60,.85) 50%, rgba(196,154,60,.4) 65%, transparent 95%);
+}
+.seg-content {
+  position: relative; z-index: 2;
+  max-width: 680px; width: 100%;
+  padding: 5rem 2rem 4rem;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.seg-question-wrap { margin-bottom: 2.5rem; }
+.seg-q-label {
+  font-size: 10.5px; font-weight: 500; letter-spacing: .25em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.seg-q-label::before, .seg-q-label::after {
+  content: ''; width: 28px; height: 1px;
+  background: rgba(196,154,60,.35);
+}
+.seg-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.seg-question em {
+  font-style: italic;
+  background: linear-gradient(135deg, #C49A3C 0%, #8B6A22 50%, #C49A3C 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.seg-patrimonio {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--ink3); margin-bottom: .5rem; line-height: 1.6;
+}
+.seg-patrimonio strong {
+  font-weight: 500; color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+}
+
+/* Escenarios visuales */
+.seg-scenarios {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; width: 100%; margin-bottom: 1.75rem;
+}
+.seg-sc {
+  border-radius: 10px; padding: 1.35rem;
+  border: 1px solid var(--bd);
+  text-align: left; position: relative; overflow: hidden;
+  background: #fff;
+  transition: box-shadow .2s, transform .2s;
+  box-shadow: 0 1px 8px rgba(24,20,15,.04);
+}
+.seg-sc:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(24,20,15,.08); }
+.seg-sc::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 10px 10px 0 0;
+}
+.seg-sc.bad::before  { background: linear-gradient(90deg, #D4504A, #E87070); }
+.seg-sc.good::before { background: linear-gradient(90deg, var(--raiz), #4A9A70); }
+.seg-sc-icon { font-size: 24px; margin-bottom: .65rem; display: block; }
+.seg-sc-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .15em;
+  text-transform: uppercase; margin-bottom: .5rem;
+}
+.seg-sc.bad .seg-sc-label  { color: #C04040; }
+.seg-sc.good .seg-sc-label { color: var(--raiz); }
+.seg-sc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 400; line-height: 1.3;
+  color: var(--ink); margin-bottom: .45rem;
+}
+.seg-sc-desc { font-size: 12px; line-height: 1.6; color: var(--ink3); }
+.seg-sc.bad .seg-sc-desc { color: #A04040; }
+
+/* Cobertura */
+.seg-cover-wrap {
+  width: 100%; margin-bottom: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 10px; padding: 1.35rem;
+  box-shadow: 0 1px 8px rgba(24,20,15,.04);
+}
+.seg-cover-title {
+  font-size: 10.5px; font-weight: 500; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 1.1rem; text-align: left;
+}
+.seg-cover-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.seg-cover-item {
+  text-align: center; padding: .7rem .5rem;
+  background: var(--cream); border-radius: 6px;
+  border: 1px solid var(--bd);
+  transition: border-color .15s;
+}
+.seg-cover-item:hover { border-color: var(--gold2); }
+.seg-cover-icon { font-size: 18px; margin-bottom: .35rem; display: block; }
+.seg-cover-label { font-size: 11px; color: var(--ink2); line-height: 1.4; }
+
+/* CTA block */
+.seg-cta-wrap {
+  width: 100%;
+  background: var(--gold3);
+  border: 1px solid var(--gold2);
+  border-radius: 10px; padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; text-align: left;
+  box-shadow: 0 2px 16px rgba(196,154,60,.1);
+}
+.seg-cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 400; color: var(--ink);
+  margin-bottom: .3rem;
+}
+.seg-cta-sub { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.seg-cta-sub strong { color: var(--green); font-weight: 500; }
+.btn-seg-primary {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 26px; border-radius: 40px;
+  background: linear-gradient(135deg, #C9A040 0%, #A8832C 100%);
+  color: #08090A;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  border: none; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 16px rgba(196,154,60,.3), inset 0 1px 0 rgba(255,255,255,.2);
+  transition: all .2s; position: relative; overflow: hidden;
+}
+.btn-seg-primary::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 55%);
+}
+.btn-seg-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(196,154,60,.4), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.seg-back {
+  font-size: 12px; color: var(--ink3);
+  cursor: pointer; transition: color .2s; padding: .5rem;
+}
+.seg-back:hover { color: var(--ink); }
+
+/* urgency badge */
+.seg-urgency {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500;
+  color: var(--gold);
+  background: var(--gold3);
+  border: 1px solid var(--gold2);
+  border-radius: 20px; padding: 5px 14px;
+  margin-bottom: 2rem;
+}
+.seg-urgency::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold);
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.25;} }
+
+/* ══════════════════════════════════════
+   DASHBOARD — Cliente existente
+══════════════════════════════════════ */
+#s-dashboard{align-items:center;padding:2.5rem 2rem;background:var(--cream);min-height:100vh;}
+.dash-wrap{width:100%;max-width:960px;margin:0 auto;}
+.dash-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.75rem;gap:1.5rem;flex-wrap:wrap;}
+.dash-greeting{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--ink);line-height:1.1;}
+.dash-greeting span{font-style:italic;color:var(--gold);}
+.dash-date{font-size:12px;color:var(--ink2);}
+.dash-score-bar{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;box-shadow:0 1px 8px rgba(24,20,15,.04);flex-wrap:wrap;}
+.dash-score-label{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);white-space:nowrap;}
+.dash-score-track{flex:1;height:8px;background:var(--cream2);border-radius:4px;overflow:hidden;min-width:100px;}
+.dash-score-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.dash-score-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;white-space:nowrap;color:var(--ink);}
+.dash-score-status{font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.dash-grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px;}
+.dash-card{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(24,20,15,.04);display:flex;flex-direction:column;}
+.dash-card-head{padding:.85rem 1.1rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;background:var(--cream);}
+.dash-card-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.dash-card-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
+.dash-card-body{padding:1rem 1.1rem;flex:1;}
+.dash-port-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:.2rem;}
+.dash-port-growth{font-size:13px;font-weight:500;color:var(--green);margin-bottom:.6rem;}
+.dash-port-meta{font-size:12px;color:var(--ink2);line-height:1.6;}
+.dash-port-mini-bar{height:4px;background:var(--cream2);border-radius:2px;margin-top:.75rem;overflow:hidden;}
+.dash-port-mini-fill{height:100%;background:linear-gradient(90deg,var(--raiz),#4A9A70);border-radius:2px;}
+.dash-pay-row{display:flex;align-items:center;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--bd);}
+.dash-pay-row:last-child{border-bottom:none;}
+.dash-pay-mes{font-size:12px;color:var(--ink);font-weight:500;}
+.dash-pay-monto{font-size:12px;font-weight:600;color:var(--ink);}
+.dash-pay-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dash-alert{border-radius:8px;padding:.85rem 1rem;display:flex;align-items:flex-start;gap:10px;margin-top:.75rem;}
+.dash-alert-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.dash-alert-txt{font-size:12.5px;color:var(--ink);line-height:1.55;}
+.dash-alert-txt strong{font-weight:600;color:var(--ink);}
+.dash-alert-cta{font-size:11.5px;font-weight:500;color:var(--gold);cursor:pointer;margin-top:.4rem;display:block;}
+.dash-carta-preview{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--ink);line-height:1.7;padding:.85rem 1rem;background:var(--cream);border-radius:6px;border-left:2px solid var(--gold);margin-bottom:.75rem;}
+.dash-carta-nombre{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.35rem;}
+.dash-carta-btn{width:100%;padding:10px;background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;text-align:center;}
+.dash-carta-btn:hover{background:var(--ink2);}
+.dash-ref-progress{display:flex;align-items:center;gap:10px;margin-bottom:.85rem;}
+.dash-ref-circles{display:flex;gap:6px;}
+.dash-ref-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:2px solid;transition:all .3s;}
+.dash-ref-circle.done{background:var(--raiz);border-color:var(--raiz);color:#fff;}
+.dash-ref-circle.empty{background:var(--cream);border-color:var(--bd);color:var(--ink3);}
+.dash-ref-next{font-size:12px;color:var(--ink2);line-height:1.5;flex:1;}
+.dash-ref-reward{background:var(--gold3);border:1px solid var(--gold2);border-radius:6px;padding:.6rem .85rem;margin-bottom:.75rem;}
+.dash-ref-reward-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem;}
+.dash-ref-reward-txt{font-size:12px;font-weight:500;color:var(--ink);}
+.dash-ref-link{width:100%;padding:10px;background:linear-gradient(135deg,#C9A040,#A8832C);color:#08090A;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.dash-ref-link:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(196,154,60,.3);}
+.dash-pred-item{display:flex;align-items:flex-start;gap:10px;padding:.55rem 0;border-bottom:1px solid var(--bd);}
+.dash-pred-item:last-child{border-bottom:none;}
+.dash-pred-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.dash-pred-txt{font-size:12.5px;color:var(--ink);line-height:1.5;}
+.dash-pred-txt span{font-size:11px;color:var(--ink2);display:block;margin-top:2px;}
+.dash-pausa-wrap{background:var(--gold3);border:1px solid var(--gold2);border-radius:8px;padding:.9rem 1rem;margin-top:.75rem;}
+.dash-pausa-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:.3rem;}
+.dash-pausa-sub{font-size:11.5px;color:var(--ink2);margin-bottom:.65rem;line-height:1.5;}
+.dash-pausa-btns{display:flex;gap:8px;}
+.dash-pausa-btn{flex:1;padding:8px;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;border-radius:var(--r);cursor:pointer;transition:all .2s;border:1px solid;text-align:center;}
+.dash-pausa-btn.primary{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+.dash-pausa-btn.secondary{background:transparent;color:var(--ink2);border-color:var(--bd);}
+.dash-pausa-btn:hover{opacity:.85;}
+@media(max-width:768px){.dash-grid{grid-template-columns:1fr;}.dash-grid-2{grid-template-columns:1fr;}}
+
+#s-splash{
+  align-items:center; justify-content:center; text-align:center;
+  position:relative; overflow:hidden; min-height:100vh;
+  background:#07090D;
+}
+/* layered cinematic background */
+.sp-bg{
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 110% 65% at 50% -5%, rgba(22,60,44,.7) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 8% 95%,  rgba(196,154,60,.1) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 92% 90%, rgba(27,79,138,.14) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 70% at 50% 45%, rgba(7,9,13,1) 20%, transparent 100%);
+}
+/* grain texture */
+.sp-grain{
+  position:absolute; inset:0; z-index:1; opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+/* title orb glow */
+.sp-orb{
+  position:absolute; z-index:1;
+  width:700px; height:500px;
+  left:50%; top:42%; transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 40%, rgba(30,80,55,.3) 0%, rgba(20,55,40,.12) 40%, transparent 72%);
+  filter:blur(48px);
+  pointer-events:none;
+}
+/* gold top line */
+.sp-line{
+  position:absolute; top:0; left:0; right:0; z-index:3; height:1px;
+  background:linear-gradient(90deg,transparent 5%,rgba(196,154,60,.5) 35%,rgba(230,190,90,.95) 50%,rgba(196,154,60,.5) 65%,transparent 95%);
+}
+/* bottom vignette */
+.sp-vignette{
+  position:absolute; bottom:0; left:0; right:0; z-index:2; height:200px;
+  background:linear-gradient(to top,rgba(7,9,13,.65) 0%,transparent 100%);
+  pointer-events:none;
+}
+/* content */
+.sp-inner{
+  position:relative; z-index:4;
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 2rem; max-width:700px; width:100%;
+}
+/* eyebrow pill */
+.sp-eye{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:10px; font-weight:500; letter-spacing:.3em;
+  color:rgba(196,154,60,.8); text-transform:uppercase;
+  padding:7px 18px; border-radius:30px;
+  border:1px solid rgba(196,154,60,.18);
+  background:rgba(196,154,60,.07);
+  backdrop-filter:blur(12px);
+  margin-bottom:2.25rem;
+  opacity:0; animation:up .7s .15s both;
+}
+.sp-eye::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(196,154,60,.9);}
+/* main title */
+.sp-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(72px,8.5vw,108px);
+  font-weight:300; line-height:.88;
+  letter-spacing:-.025em;
+  color:#EDE8DF;
+  margin-bottom:1.75rem;
+  opacity:0; animation:up .9s .3s both;
+}
+.sp-title em{
+  display:block; font-style:italic; font-weight:300;
+  background:linear-gradient(140deg,#F0DFA0 0%,#C49A3C 40%,#E8C878 75%,#B8882A 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+/* subtitle */
+.sp-sub{
+  font-size:15px; font-weight:300;
+  color:rgba(237,232,223,.38);
+  line-height:1.75; max-width:420px;
+  margin-bottom:2.75rem;
+  opacity:0; animation:up .8s .5s both;
+}
+/* fund chips — glass */
+.sp-pills{
+  display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:3rem;
+  opacity:0; animation:up .7s .65s both;
+}
+.sp-pill{
+  font-size:11px; font-weight:500; letter-spacing:.05em;
+  padding:6px 15px; border-radius:30px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.05);
+  color:rgba(237,232,223,.65);
+  backdrop-filter:blur(12px);
+  transition:all .2s;
+}
+.sp-pill:hover{background:rgba(255,255,255,.1);border-color:rgba(196,154,60,.3);color:#EDE8DF;}
+/* CTA */
+.btn-cta{
+  display:inline-flex; align-items:center; gap:12px;
+  padding:17px 40px; border-radius:50px;
+  background:linear-gradient(135deg,#C9A040 0%,#A8832C 100%);
+  color:#08090A;
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px; font-weight:500; letter-spacing:.04em;
+  border:none; cursor:pointer;
+  position:relative; overflow:hidden;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 0 1px rgba(196,154,60,.25), 0 4px 20px rgba(196,154,60,.2), inset 0 1px 0 rgba(255,255,255,.18);
+  opacity:0; animation:up .7s .8s both;
+}
+.btn-cta::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 55%);
+}
+.btn-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 0 1px rgba(196,154,60,.45), 0 10px 36px rgba(196,154,60,.32), inset 0 1px 0 rgba(255,255,255,.18);
+  background:linear-gradient(135deg,#DEB04C 0%,#B8922E 100%);
+}
+.btn-cta:active{transform:translateY(0);}
+.btn-cta-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 34px;border-radius:50px;
+  background:transparent;
+  color:rgba(237,232,223,.75);
+  font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;letter-spacing:.03em;
+  border:1px solid rgba(237,232,223,.2);
+  cursor:pointer;margin-top:12px;
+  transition:all .2s;
+}
+.btn-cta-outline:hover{background:rgba(237,232,223,.07);border-color:rgba(237,232,223,.4);color:#EDE8DF;}
+.arr{font-size:15px;transition:transform .2s;}
+.btn-cta:hover .arr{transform:translateX(5px);}
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* CARDS / SHARED */
+.card{background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 4px 40px rgba(24,20,15,.06);}
+.center-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;}
+
+/* PREGUNTAS */
+.q-card{width:100%;max-width:520px;padding:2.75rem;}
+.q-prog{display:flex;gap:6px;margin-bottom:2.25rem;}
+.q-seg{height:3px;flex:1;border-radius:2px;background:var(--bd);transition:background .4s;}
+.q-seg.on{background:var(--gold);} .q-seg.done{background:var(--ink);}
+.q-num{font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.q-txt{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;line-height:1.3;margin-bottom:1.75rem;}
+.q-hint{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:1.5rem;}
+
+/* perfil preview badge en Q1 */
+.q-perfil-preview{display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--r);margin-bottom:1.25rem;border:1px solid transparent;font-size:13px;font-weight:500;}
+
+input.qi,textarea.qi{width:100%;padding:13px 15px;background:var(--cream);border:1px solid var(--bd);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;color:var(--ink);outline:none;transition:border .2s;resize:none;margin-bottom:1.5rem;}
+textarea.qi{height:115px;line-height:1.65;}
+input.qi:focus,textarea.qi:focus{border-color:var(--gold);}
+input.qi::placeholder,textarea.qi::placeholder{color:var(--ink3);}
+
+.btn-next{width:100%;padding:14px;background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-next:hover{background:var(--ink2);} .btn-next:disabled{opacity:.35;cursor:not-allowed;}
+
+/* FONDO */
+.fondo-rec{width:100%;max-width:540px;}
+.fondo-intro{text-align:center;margin-bottom:1.75rem;}
+.fondo-intro p{font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;}
+.fondo-intro h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-height:1.25;}
+.fondo-hero{border-radius:10px;padding:1.75rem;margin-bottom:1rem;border:2px solid transparent;}
+.fondo-hero.raiz{background:var(--raiz-bg);border-color:var(--raiz);}
+.fondo-hero.ancla{background:var(--ancla-bg);border-color:var(--ancla);}
+.fondo-hero.impulso{background:var(--impulso-bg);border-color:var(--impulso);}
+.fondo-hero.cima{background:var(--cima-bg);border-color:var(--cima);}
+.fondo-emoji{font-size:34px;margin-bottom:.6rem;}
+.fondo-name{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;margin-bottom:.25rem;}
+.fondo-hero.raiz .fondo-name{color:var(--raiz);} .fondo-hero.ancla .fondo-name{color:var(--ancla);}
+.fondo-hero.impulso .fondo-name{color:var(--impulso);} .fondo-hero.cima .fondo-name{color:var(--cima);}
+.fondo-tagline{font-size:13px;color:var(--ink2);margin-bottom:.75rem;font-style:italic;}
+.fondo-reason{font-size:13.5px;color:var(--ink);line-height:1.7;background:rgba(255,255,255,.65);border-radius:var(--r);padding:.85rem 1rem;}
+.fondo-otros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem;}
+.fondo-otro{border-radius:8px;padding:.85rem;cursor:pointer;border:1.5px solid transparent;transition:all .2s;text-align:center;}
+.fondo-otro:hover{transform:translateY(-2px);border-color:currentColor;}
+.fondo-otro.raiz{background:var(--raiz-bg);color:var(--raiz);} .fondo-otro.ancla{background:var(--ancla-bg);color:var(--ancla);}
+.fondo-otro.impulso{background:var(--impulso-bg);color:var(--impulso);} .fondo-otro.cima{background:var(--cima-bg);color:var(--cima);}
+.fo-emoji{font-size:20px;margin-bottom:4px;} .fo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;}
+.fo-perfil{font-size:10px;font-weight:500;opacity:.75;letter-spacing:.05em;}
+
+/* SIMULADOR */
+.sim-wrap{width:100%;max-width:540px;}
+.sim-header{text-align:center;margin-bottom:2rem;}
+.sim-header p{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:.5rem;}
+.sim-header h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;}
+.sim-fondo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:500;margin-top:.5rem;}
+.sim-card{padding:1.75rem;}
+.sim-label{font-size:12px;font-weight:500;color:var(--ink3);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.1em;}
+.sim-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin-bottom:1.25rem;}
+input[type=range]{width:100%;height:4px;accent-color:var(--gold);background:var(--cream2);border-radius:2px;outline:none;cursor:pointer;margin-bottom:1.5rem;}
+.sim-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:-1.25rem;margin-bottom:1.5rem;}
+.btn-yr{padding:9px 6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;background:var(--cream);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .2s;color:var(--ink);}
+.btn-yr:hover{border-color:var(--gold);} .btn-yr.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+.sim-results{background:var(--ink);border-radius:8px;padding:1.5rem;margin-top:.5rem;}
+.sim-res-label{font-size:11px;letter-spacing:.15em;color:rgba(246,243,238,.4);text-transform:uppercase;margin-bottom:1rem;}
+.sim-scenarios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;}
+.sim-sc{background:rgba(246,243,238,.07);border-radius:6px;padding:1rem;text-align:center;}
+.sim-sc-name{font-size:11px;color:rgba(246,243,238,.5);margin-bottom:.35rem;}
+.sim-sc-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#F6F3EE;}
+.sim-sc-sub{font-size:11px;color:rgba(246,243,238,.4);margin-top:.2rem;}
+.sim-bar-wrap{height:6px;background:rgba(246,243,238,.12);border-radius:3px;overflow:hidden;margin-bottom:1rem;}
+.sim-bar{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.sim-frase{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(246,243,238,.75);line-height:1.7;text-align:center;}
+.sim-frase strong{color:var(--gold);font-style:normal;}
+
+/* GENERANDO */
+#s-gen{align-items:center;justify-content:center;background:var(--ink);text-align:center;padding:2rem;}
+.gen-sym{font-size:50px;animation:spin 4s linear infinite;display:inline-block;}
+@keyframes spin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+.gen-h{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:#F6F3EE;margin:1.25rem 0 .5rem;}
+.gen-s{font-size:13px;color:rgba(246,243,238,.45);margin-bottom:2.5rem;}
+.gen-track{width:260px;height:2px;background:rgba(246,243,238,.12);border-radius:2px;overflow:hidden;margin:0 auto;}
+.gen-fill{height:100%;background:var(--gold);width:0%;transition:width .25s;}
+.gen-log{margin-top:1.5rem;min-height:70px;}
+.gen-li{font-size:13px;color:rgba(246,243,238,.45);margin-bottom:3px;opacity:0;transition:opacity .5s;}
+.gen-li.on{opacity:1;}
+
+/* CARTA */
+#s-carta{align-items:center;padding:2.5rem 2rem;}
+.carta-wrap{width:100%;max-width:560px;margin:0 auto;}
+.carta-pre{text-align:center;margin-bottom:2rem;}
+.carta-pre p{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:.5rem;}
+.carta-pre h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;}
+.carta-pre .carta-perfil-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:500;margin-top:.75rem;}
+.carta-doc{border-radius:10px;overflow:hidden;box-shadow:0 10px 60px rgba(24,20,15,.1);}
+.carta-top{background:var(--ink);padding:1.35rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.carta-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--gold);}
+.carta-meta-top{text-align:right;}
+.carta-fecha{font-size:11px;color:rgba(246,243,238,.4);}
+.carta-fondo-badge{font-size:12px;font-weight:500;margin-top:3px;padding:3px 10px;border-radius:20px;display:inline-block;}
+.carta-body{background:#fff;padding:2rem 2.5rem;}
+
+/* ── perfil visual strip ── */
+.carta-perfil-strip{border-radius:6px;padding:.75rem 1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;}
+.carta-perfil-icon{font-size:22px;}
+.carta-perfil-label{font-size:12px;font-weight:500;}
+.carta-perfil-desc{font-size:11px;opacity:.8;margin-top:1px;}
+
+.carta-saludo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:#000000 !important;margin-bottom:1.2rem;}
+.carta-p{font-family:'Cormorant Garamond',serif;font-size:16.5px;font-weight:400;line-height:1.9;color:#000000 !important;font-style:normal;margin-bottom:1.1rem;}
+.carta-p.quote{font-style:italic;color:#000000 !important;border-left:3px solid var(--gold);padding-left:1rem;margin-left:.25rem;}
+.carta-footer{border-top:1px solid var(--bd);padding-top:1.25rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.carta-firma-name{font-size:14px;font-weight:500;color:#000000 !important;} .carta-firma-sub{font-size:11px;color:#555 !important;}
+.carta-meta-box{border-radius:var(--r);padding:10px 14px;text-align:right;}
+.carta-meta-label{font-size:10px;color:var(--ink3);}
+.carta-meta-val{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;}
+.carta-meta-sub{font-size:10px;color:var(--ink3);margin-top:1px;}
+.btn-row{display:flex;gap:10px;margin-top:1.25rem;}
+.btn-ol{flex:1;padding:13px;background:transparent;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .2s;}
+.btn-ol:hover{background:#fff;border-color:var(--ink);}
+.btn-gld{flex:2;padding:13px;background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;}
+.btn-gld:hover{background:#D4AA4C;}
+
+/* NOTIFICACIONES — refactored desktop-first */
+#s-notif{
+  align-items:center;
+  justify-content:center;
+  padding:3rem 2rem;
+  min-height:100vh;
+}
+.notif-wrap{width:100%;max-width:900px;margin:0 auto;}
+
+.notif-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:1.5rem;gap:2rem;
+}
+.notif-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:300;line-height:1.1;
+  color:var(--ink);
+}
+.notif-s{
+  font-size:13px;color:var(--ink3);
+  line-height:1.6;max-width:340px;text-align:right;
+}
+
+.notif-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  align-items:stretch;
+}
+
+/* card */
+.ncard{
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .2s, box-shadow .2s;
+  box-shadow:0 1px 8px rgba(24,20,15,.04);
+}
+.ncard:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(24,20,15,.08);}
+
+/* top strip */
+.ncard-top{
+  padding:10px 14px;
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;gap:10px;
+  background:var(--cream);
+}
+.ncard-icon{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+}
+.ncard-meta{flex:1;min-width:0;}
+.ncard-label{
+  font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ncard-time{font-size:10px;color:var(--ink3);margin-top:1px;}
+
+/* body */
+.ncard-body{
+  padding:14px 16px 12px;
+  flex:1;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ncard-msg{
+  font-size:13px;font-weight:400;
+  color:#000;
+  line-height:1.5;
+}
+.ncard-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:12.5px;font-style:italic;
+  color:var(--ink3);line-height:1.45;
+  padding:6px 10px;
+  border-left:2px solid var(--gold);
+  background:var(--gold3);
+  border-radius:0 4px 4px 0;
+  /* clamp to 2 lines max */
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* CTA */
+.ncard-cta{
+  padding:10px 16px;
+  border-top:1px solid var(--bd);
+  font-size:11.5px;font-weight:500;
+  color:var(--gold);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;
+  transition:background .15s;
+  white-space:nowrap;
+}
+.ncard-cta:hover{background:var(--gold3);}
+
+/* restart */
+.btn-restart{
+  width:100%;padding:13px;margin-top:14px;
+  background:var(--ink);color:var(--cream);
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;
+}
+.btn-restart:hover{background:var(--ink2);}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand">Skandia <span>Legado</span></div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span id="nav-fondo-badge" class="nav-badge"></span>
+    <span id="nav-step" class="nav-step"></span>
+  </div>
+</nav>
+
+<!-- ══ SPLASH ══ -->
+<div class="screen active" id="s-splash">
+  <div class="sp-bg"></div>
+  <div class="sp-grain"></div>
+  <div class="sp-orb"></div>
+  <div class="sp-line"></div>
+  <div class="sp-vignette"></div>
+  <div class="sp-inner">
+    <p class="sp-eye">Skandia · Demo Hackathon 2026</p>
+    <h1 class="sp-title">Legado<br><em>Vital</em></h1>
+    <p class="sp-sub">Tu propósito de ahorro merece un nombre.<br>La Carta que hoy escribes sera la razón por la que no te retires ¡FOCO EN TU META!</p>
+    <p class="sp-sub" style="color: #A8832C;">Tú proposito</p>
+    <div class="sp-pills">
+      <span class="sp-pill">🌱 RAÍZ</span>
+      <span class="sp-pill">⚓ ANCLA</span>
+      <span class="sp-pill">🔥 IMPULSO</span>
+      <span class="sp-pill">✨ CIMA</span>
+    </div>
+    <button class="btn-cta" onclick="goTo('s-q1')">Soy cliente nuevo <span class="arr">→</span></button>
+    <button class="btn-cta-outline" onclick="goTo('s-dashboard')" style="opacity:0;animation:up .7s 1.1s both;">
+      <span>👤</span> Ya tengo cuenta
+    </button>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD — Cliente existente ══ -->
+<div class="screen has-nav" id="s-dashboard">
+  <div style="width:100%;max-width:960px;margin:0 auto;padding:2.5rem 2rem;">
+    <div class="dash-wrap">
+
+      <!-- header -->
+      <div class="dash-header">
+        <div>
+          <h2 class="dash-greeting">Bienvenido, <span id="dash-nombre-hdr">Carlos</span></h2>
+          <p class="dash-date" id="dash-fecha-hdr"></p>
+        </div>
+        <div style="text-align:right;">
+          <p style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);">Fondo activo</p>
+          <p id="dash-fondo-hdr" style="font-size:14px;font-weight:500;color:var(--ink);margin-top:3px;"></p>
+        </div>
+      </div>
+
+      <!-- score de riesgo IA -->
+      <div class="dash-score-bar">
+        <span class="dash-score-label">Score de riesgo IA</span>
+        <div class="dash-score-track">
+          <div class="dash-score-fill" id="dash-score-fill" style="width:0%;"></div>
+        </div>
+        <span class="dash-score-val" id="dash-score-val">—</span>
+        <span class="dash-score-status" id="dash-score-status"></span>
+        <span style="font-size:11px;color:var(--ink2);flex:1;text-align:right;" id="dash-score-desc"></span>
+      </div>
+
+      <!-- fila 1: portafolio + pagos + predicción IA -->
+      <div class="dash-grid">
+
+        <!-- portafolio -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div class="dash-card-icon" style="background:#D8F0E6;">📈</div>
+            <span class="dash-card-title">Mi portafolio</span>
+          </div>
+          <div class="dash-card-body">
+            <p class="dash-port-val" id="dp-val">$54.200.000</p>
+            <p class="dash-port-growth" id="dp-growth">↑ +$10.2M este año (+23%)</p>
+            <p class="dash-port-meta" id="dp-meta">Fondo 🌱 RAÍZ · 3 años activo<br>Meta 2039 · <strong style="color:var(--ink);">$130M – $143M</strong></p>
+            <div class="dash-port-mini-bar"><div class="dash-port-mini-fill" id="dp-bar" style="width:38%;"></div></div>
+          </div>
+        </div>
+
+        <!-- historial de pagos -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div class="dash-card-icon" style="background:#FFF3E0;">📅</div>
+            <span class="dash-card-title">Pagos recientes</span>
+          </div>
+          <div class="dash-card-body">
+            <div class="dash-pay-row">
+              <span class="dash-pay-mes">Mayo 2026</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-pay-dot" style="background:#C04040;"></div>
+                <span class="dash-pay-monto" style="color:#C04040;">Sin pago</span>
+              </div>
+            </div>
+            <div class="dash-pay-row">
+              <span class="dash-pay-mes">Abril 2026</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-pay-dot" style="background:#C04040;"></div>
+                <span class="dash-pay-monto" style="color:#C04040;">Sin pago</span>
+              </div>
+            </div>
+            <div class="dash-pay-row">
+              <span class="dash-pay-mes">Marzo 2026</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-pay-dot" style="background:var(--green);"></div>
+                <span class="dash-pay-monto">$500.000</span>
+              </div>
+            </div>
+            <div class="dash-pay-row">
+              <span class="dash-pay-mes">Febrero 2026</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-pay-dot" style="background:var(--green);"></div>
+                <span class="dash-pay-monto">$500.000</span>
+              </div>
+            </div>
+            <div class="dash-pay-row">
+              <span class="dash-pay-mes">Enero 2026</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="dash-pay-dot" style="background:#C49A3C;"></div>
+                <span class="dash-pay-monto" style="color:#8B6A22;">$250.000</span>
+              </div>
+            </div>
+
+            <!-- alerta motivacional activa -->
+            <div class="dash-alert" style="background:#FFF8F0;border:1px solid #F5DDB0;">
+              <span class="dash-alert-icon">⚡</span>
+              <div class="dash-alert-txt">
+                <strong>2 meses sin aportar.</strong> Tu fondo sigue creciendo, pero <strong>Sofía</strong> espera un poco más cada mes.
+                <span class="dash-alert-cta" onclick="showPausa()">¿Pausar 2 meses o reducir el aporte? →</span>
+              </div>
+            </div>
+
+            <!-- pausa modal (hidden by default) -->
+            <div class="dash-pausa-wrap" id="pausa-wrap" style="display:none;">
+              <p class="dash-pausa-title">Elige cómo continuar</p>
+              <p class="dash-pausa-sub">Tu legado no tiene que parar — solo necesita respirar.</p>
+              <div class="dash-pausa-btns">
+                <button class="dash-pausa-btn primary" onclick="hidePausa()">Pausar 2 meses</button>
+                <button class="dash-pausa-btn secondary" onclick="hidePausa()">Reducir a $200K</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- predicciones IA — expandida -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div class="dash-card-icon" style="background:#EDE0FA;">🤖</div>
+            <span class="dash-card-title">Predicciones IA</span>
+          </div>
+          <div class="dash-card-body" style="padding:.75rem 1.1rem;">
+
+            <!-- alerta crítica -->
+            <div style="background:#FFF0F0;border:1px solid #FFCCCC;border-radius:6px;padding:.7rem .9rem;margin-bottom:.75rem;">
+              <p style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C04040;margin-bottom:.3rem;">🔴 Alerta crítica</p>
+              <p style="font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.5;">Probabilidad de cancelación: <strong style="color:#C04040;">72%</strong> en los próximos 30 días</p>
+              <p style="font-size:11px;color:#A04040;margin-top:.25rem;">Basado en 8 variables de comportamiento</p>
+            </div>
+
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:#C04040;"></div>
+              <div class="dash-pred-txt">2 pagos ausentes consecutivos
+                <span>Mayo y Abril 2026 — patrón de abandono temprano</span>
+              </div>
+            </div>
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:#C04040;"></div>
+              <div class="dash-pred-txt">45 días sin ingresar al portal
+                <span>Última sesión: 23 de marzo 2026</span>
+              </div>
+            </div>
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:#C49A3C;"></div>
+              <div class="dash-pred-txt">Reducción de aporte detectada
+                <span>$500K → $250K en enero — señal de presión financiera</span>
+              </div>
+            </div>
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:#C49A3C;"></div>
+              <div class="dash-pred-txt">Consulta de retiro parcial registrada
+                <span>14 de abril — no ejecutada, pero señal de intención</span>
+              </div>
+            </div>
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:var(--green);"></div>
+              <div class="dash-pred-txt">Portafolio +23% YTD
+                <span>Por encima del benchmark — activo saludable</span>
+              </div>
+            </div>
+            <div class="dash-pred-item">
+              <div class="dash-pred-dot" style="background:var(--ancla);"></div>
+              <div class="dash-pred-txt">Hito $60M en 4 meses si retoma pagos
+                <span>Proyección base con $500K/mes regulares</span>
+              </div>
+            </div>
+
+            <!-- acción recomendada -->
+            <div style="background:var(--cream2);border-radius:6px;padding:.7rem .9rem;margin-top:.5rem;border:1px solid var(--bd);">
+              <p style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:.35rem;">💡 Acción recomendada por la IA</p>
+              <p style="font-size:12px;color:var(--ink);line-height:1.5;">Enviar carta de legado personalizada + ofrecer pausa de 2 meses antes de que el cliente tome la decisión de cancelar.</p>
+              <button onclick="showPausa()" style="margin-top:.5rem;font-size:11.5px;font-weight:500;color:var(--gold);background:none;border:none;cursor:pointer;padding:0;">Activar intervención →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- fila 2: carta + referidos expandidos -->
+      <div class="dash-grid-2">
+
+        <!-- mi carta de legado -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div class="dash-card-icon" style="background:var(--gold3);">✦</div>
+            <span class="dash-card-title">Mi carta de legado</span>
+          </div>
+          <div class="dash-card-body">
+            <p class="dash-carta-nombre" id="dash-carta-para">Para Sofía · Escrita el 8 de mayo de 2023</p>
+            <div class="dash-carta-preview" id="dash-carta-preview">
+              "Cuando escribo esto, pienso en todo lo que todavía no sabes de ti misma. Empecé a ahorrar aquí porque quiero que puedas estudiar donde quieras, sin deudas. Que la vida no te ponga límites que el dinero pueda quitar..."
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="dash-carta-btn" onclick="goTo('s-carta-existente')" style="background:var(--cream);color:var(--ink);border:1px solid var(--bd);">Ver carta completa</button>
+              <button class="dash-carta-btn" onclick="buildSeguro(true)">Proteger legado →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- referidos — expandido -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div class="dash-card-icon" style="background:#D8F0E6;">🎁</div>
+            <span class="dash-card-title">Programa de referidos</span>
+          </div>
+          <div class="dash-card-body" style="padding:.75rem 1.1rem;">
+
+            <!-- progreso -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:.85rem;">
+              <div class="dash-ref-circles">
+                <div class="dash-ref-circle done">✓</div>
+                <div class="dash-ref-circle done">✓</div>
+                <div class="dash-ref-circle empty">3</div>
+                <div class="dash-ref-circle empty">4</div>
+                <div class="dash-ref-circle empty">5</div>
+              </div>
+              <div style="flex:1;">
+                <p style="font-size:12.5px;font-weight:600;color:var(--ink);">2 de 5 referidos activos</p>
+                <p style="font-size:11px;color:var(--ink2);">1 más para desbloquear el siguiente nivel</p>
+              </div>
+            </div>
+
+            <!-- tabla de niveles -->
+            <div style="border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:.85rem;">
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:var(--cream2);padding:.45rem .85rem;border-bottom:1px solid var(--bd);">
+                <span style="min-width:60px;">Nivel</span><span>Beneficio</span>
+              </div>
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:12px;padding:.5rem .85rem;border-bottom:1px solid var(--bd);background:#D8F0E6;">
+                <span style="min-width:60px;font-weight:600;color:var(--raiz);">✓ 1 ref.</span>
+                <span style="color:var(--ink);">1 mes de prima gratis</span>
+              </div>
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:12px;padding:.5rem .85rem;border-bottom:1px solid var(--bd);background:#D8F0E6;">
+                <span style="min-width:60px;font-weight:600;color:var(--raiz);">✓ 2 ref.</span>
+                <span style="color:var(--ink);">2 meses de prima gratis</span>
+              </div>
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:12px;padding:.5rem .85rem;border-bottom:1px solid var(--bd);background:var(--gold3);border-left:3px solid var(--gold);">
+                <span style="min-width:60px;font-weight:700;color:#8B6A22;">→ 3 ref.</span>
+                <span style="color:var(--ink);font-weight:500;">+3% bono sobre aporte × 6 meses</span>
+              </div>
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:12px;padding:.5rem .85rem;border-bottom:1px solid var(--bd);">
+                <span style="min-width:60px;color:var(--ink3);">5 ref.</span>
+                <span style="color:var(--ink3);">Fondo CIMA sin monto mínimo</span>
+              </div>
+              <div style="display:grid;grid-template-columns:auto 1fr;font-size:12px;padding:.5rem .85rem;">
+                <span style="min-width:60px;color:var(--ink3);">10 ref.</span>
+                <span style="color:var(--ink3);">Prima de seguro de vida gratis 1 año</span>
+              </div>
+            </div>
+
+            <!-- referidos activos -->
+            <p style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.45rem;">Mis referidos activos</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--bd);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:26px;height:26px;border-radius:50%;background:var(--raiz-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--raiz);">ML</div>
+                <span style="font-size:12px;font-weight:500;color:var(--ink);">María López</span>
+              </div>
+              <span style="font-size:11px;color:var(--green);font-weight:500;background:var(--green2);padding:2px 8px;border-radius:10px;">Activo</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.4rem 0;margin-bottom:.75rem;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:26px;height:26px;border-radius:50%;background:var(--ancla-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ancla);">JR</div>
+                <span style="font-size:12px;font-weight:500;color:var(--ink);">Jorge Ruiz</span>
+              </div>
+              <span style="font-size:11px;color:var(--green);font-weight:500;background:var(--green2);padding:2px 8px;border-radius:10px;">Activo</span>
+            </div>
+
+            <button class="dash-ref-link" onclick="copyRef()">
+              <span>🔗</span> Copiar enlace de referido
+            </button>
+            <p id="ref-copied" style="font-size:11px;color:var(--green);text-align:center;margin-top:.45rem;display:none;"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:0;">
+        <button class="btn-restart" onclick="restart()" style="flex:1;">↺ Volver al inicio</button>
+        <button onclick="showPanelSkandiaScreen()" style="flex:1;padding:14px;background:#161B24;color:rgba(237,232,223,.75);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.12);border-radius:var(--r);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;">
+          🔒 Panel Skandia
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CARTA EXISTENTE — vista completa ══ -->
+<div class="screen has-nav" id="s-carta-existente">
+  <div style="width:100%;max-width:560px;margin:0 auto;padding:2.5rem 2rem;">
+    <div class="carta-pre">
+      <p>✦ Tu carta de legado</p>
+      <h2>Escrita hace 3 años,<br>más vigente que nunca</h2>
+      <div class="carta-perfil-tag" style="background:var(--raiz-bg);color:var(--raiz);display:inline-flex;">👶 Carta para tu hijo/a · Tono protector</div>
+    </div>
+
+    <div class="carta-doc card">
+      <div class="carta-top">
+        <span class="carta-brand">Skandia Legado</span>
+        <div class="carta-meta-top">
+          <div class="carta-fecha">8 de mayo de 2023</div>
+          <div class="carta-fondo-badge" style="background:var(--raiz-bg);color:var(--raiz);">🌱 RAÍZ</div>
+        </div>
+      </div>
+      <div class="carta-body">
+        <!-- strip de perfil -->
+        <div style="background:var(--raiz-bg);border-radius:6px;padding:.75rem 1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">👶</span>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--raiz);">Carta para tu hijo/a</div>
+            <div style="font-size:11px;color:var(--raiz);opacity:.8;">Tono: protector y emocional</div>
+          </div>
+        </div>
+
+        <p class="carta-saludo" style="color:#000000;">Querida Sofía,</p>
+
+        <p class="carta-p" style="color:#000000;font-style:normal;">
+          Cuando escribo esto, tienes 6 años y hoy mismo te vi correr por el parque sin parar de reír. No sé qué universidad elegirás, ni qué sueños tendrás a los 22. Pero desde hoy, cada mes que ahorro aquí es una forma de decirte que siempre creí en ti — incluso antes de que tú misma lo supieras.
+        </p>
+        <p class="carta-p" style="color:#000000;font-style:normal;">
+          Quiero que puedas estudiar donde quieras, sin deudas. Que la vida no te ponga límites que el dinero pueda quitar. Que cuando llegue el momento de elegir tu camino, la pregunta sea solo "¿qué quiero?" — nunca "¿puedo pagarlo?".
+        </p>
+        <p class="carta-p quote" style="color:#000000;">
+          "Papá siempre pensó en tu bienestar y en mejorar tu futuro. Eso nunca va a cambiar."
+        </p>
+
+        <!-- crecimiento desde que fue escrita -->
+        <div style="background:var(--green2);border-radius:6px;padding:.85rem 1rem;margin-bottom:1.25rem;border:1px solid rgba(30,77,16,.15);">
+          <p style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.4rem;">📈 Desde que escribiste esta carta</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;">
+            <div>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);">3 años</p>
+              <p style="font-size:10px;color:var(--ink2);">activo</p>
+            </div>
+            <div>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--green);">+$14.2M</p>
+              <p style="font-size:10px;color:var(--ink2);">crecimiento</p>
+            </div>
+            <div>
+              <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);">13 años</p>
+              <p style="font-size:10px;color:var(--ink2);">para la meta</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carta-footer">
+          <div>
+            <p class="carta-firma-name" style="color:#000;">Con todo mi amor</p>
+            <p class="carta-firma-sub">Carta sellada · 8 mayo 2023 · Skandia Legado</p>
+          </div>
+          <div class="carta-meta-box" style="background:var(--raiz-bg);">
+            <p class="carta-meta-label">Meta proyectada</p>
+            <p class="carta-meta-val" style="color:var(--raiz);">$130M – $143M</p>
+            <p class="carta-meta-sub">🌱 RAÍZ · Meta 2039</p>
+          </div>
+        </div>
+
+        <!-- botones de envío -->
+        <div style="padding-top:1.25rem;border-top:1px solid var(--bd);margin-top:1.25rem;">
+          <p style="font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:.75rem;">Compartir mi carta</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <button onclick="shareWhatsApp()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:.75rem .5rem;background:#E8F5E9;border:1px solid #C8E6C9;border-radius:8px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;">
+              <span style="font-size:20px;">💬</span>
+              <span style="font-size:11px;font-weight:500;color:#2E7D32;">WhatsApp</span>
+            </button>
+            <button onclick="shareMail()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:.75rem .5rem;background:var(--gold3);border:1px solid var(--gold2);border-radius:8px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;">
+              <span style="font-size:20px;">✉️</span>
+              <span style="font-size:11px;font-weight:500;color:#8B6A22;">Correo</span>
+            </button>
+            <button onclick="shareCopy()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:.75rem .5rem;background:var(--cream2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;">
+              <span style="font-size:20px;">🔗</span>
+              <span style="font-size:11px;font-weight:500;color:var(--ink2);">Copiar</span>
+            </button>
+          </div>
+          <p id="share-confirm" style="font-size:11px;color:var(--green);text-align:center;margin-top:.5rem;display:none;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- acciones desde la carta -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.25rem;">
+      <button class="btn-ol" onclick="goTo('s-dashboard')" style="font-size:13px;">← Volver</button>
+      <button class="btn-gld" onclick="buildSeguro(true)" style="font-size:13px;">Proteger este legado ✦</button>
+    </div>
+
+    <!-- alerta motivacional desde la carta -->
+    <div style="background:#FFF8F0;border:1px solid #F5DDB0;border-radius:8px;padding:1rem;margin-top:1rem;display:flex;gap:10px;align-items:flex-start;">
+      <span style="font-size:18px;">⚡</span>
+      <div>
+        <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.3rem;">Sofía lleva 3 años esperando esto</p>
+        <p style="font-size:12.5px;color:var(--ink);line-height:1.55;">Llevas 2 meses sin aportar. Tu fondo sigue creciendo — pero con tu aporte crecería un <strong>35% más rápido</strong>. ¿Retomamos?</p>
+        <button onclick="showPausa()" style="margin-top:.5rem;font-size:12px;font-weight:500;color:var(--gold);background:none;border:none;cursor:pointer;padding:0;">Opciones de continuidad →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q1 ══ -->
+<div class="screen has-nav" id="s-q1">
+  <div class="center-wrap">
+    <div class="card q-card">
+      <div class="q-prog"><div class="q-seg on"></div><div class="q-seg"></div><div class="q-seg"></div></div>
+      <p class="q-num">Pregunta 1 de 3</p>
+      <p class="q-txt">¿Para quién estás<br>construyendo este futuro?</p>
+      <input class="qi" id="q1" type="text" placeholder="Ej: mi hija Sofía, para mí mismo, para mi negocio…" oninput="onQ1()">
+      <div class="q-perfil-preview" id="q1-preview"></div>
+      <p class="q-hint">Puede ser tu hijo, pareja, tus padres, tu yo del futuro, o un sueño por cumplir.</p>
+      <button class="btn-next" id="b1" disabled onclick="goTo('s-q2')">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q2 ══ -->
+<div class="screen has-nav" id="s-q2">
+  <div class="center-wrap">
+    <div class="card q-card">
+      <div class="q-prog"><div class="q-seg done"></div><div class="q-seg on"></div><div class="q-seg"></div></div>
+      <p class="q-num">Pregunta 2 de 3</p>
+      <p class="q-txt" id="q2-txt">¿Qué quieres que<br>pueda hacer con este dinero?</p>
+      <input class="qi" id="q2" type="text" placeholder="" oninput="chk('q2','b2')" id="q2">
+      <p class="q-hint" id="q2-hint">Piensa en libertades, no en cifras.</p>
+      <button class="btn-next" id="b2" disabled onclick="goTo('s-q3')">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Q3 ══ -->
+<div class="screen has-nav" id="s-q3">
+  <div class="center-wrap">
+    <div class="card q-card">
+      <div class="q-prog"><div class="q-seg done"></div><div class="q-seg done"></div><div class="q-seg on"></div></div>
+      <p class="q-num">Pregunta 3 de 3</p>
+      <p class="q-txt" id="q3-txt">¿Qué le dirías hoy<br>a esa persona?</p>
+      <textarea class="qi" id="q3" placeholder="Escribe con el corazón…" oninput="chk('q3','b3')"></textarea>
+      <p class="q-hint" id="q3-hint">No tiene que ser perfecto. Solo tiene que ser tuyo.</p>
+      <button class="btn-next" id="b3" disabled onclick="calcFondo()">Descubrir mi fondo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FONDO ══ -->
+<div class="screen has-nav" id="s-fondo">
+  <div class="center-wrap" style="flex-direction:column;padding:2rem;">
+    <div class="fondo-rec">
+      <div class="fondo-intro">
+        <p>✦ Tu fondo ideal</p>
+        <h2 id="fondo-titulo">Basado en tu propósito,<br>la IA recomienda:</h2>
+      </div>
+      <div class="fondo-hero" id="fondo-hero">
+        <div class="fondo-emoji" id="fondo-emoji">🌱</div>
+        <div class="fondo-name" id="fondo-name">RAÍZ</div>
+        <div class="fondo-tagline" id="fondo-tagline"></div>
+        <div class="fondo-reason" id="fondo-reason"></div>
+      </div>
+      <p style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.15em;font-weight:500;margin-bottom:.6rem;">O explora los otros fondos</p>
+      <div class="fondo-otros" id="fondo-otros"></div>
+      <button class="btn-next" onclick="goTo('s-sim')">Simular mi crecimiento →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SIMULADOR ══ -->
+<div class="screen has-nav" id="s-sim">
+  <div class="center-wrap" style="flex-direction:column;padding:2rem;">
+    <div class="sim-wrap">
+      <div class="sim-header">
+        <p>✦ Simulador de legado</p>
+        <h2>¿Cuánto puede crecer<br>tu promesa?</h2>
+        <div id="sim-badge" class="sim-fondo-badge"></div>
+      </div>
+      <div class="card sim-card" style="margin-bottom:12px;">
+        <div class="sim-label">¿Cuánto ahorras cada mes?</div>
+        <div class="sim-val" id="sim-monto-val">$500.000 / mes</div>
+        <input type="range" id="sim-monto" min="100000" max="5000000" step="50000" value="500000" oninput="simCalc()">
+        <div class="sim-ticks"><span>$100K</span><span>$1M</span><span>$2.5M</span><span>$5M</span></div>
+        <div class="sim-label">¿A cuántos años?</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:.5rem;">
+          <button class="btn-yr active" data-yr="5"  onclick="setYr(5)">5 años</button>
+          <button class="btn-yr"        data-yr="10" onclick="setYr(10)">10 años</button>
+          <button class="btn-yr"        data-yr="15" onclick="setYr(15)">15 años</button>
+          <button class="btn-yr"        data-yr="20" onclick="setYr(20)">20 años</button>
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-res-label">Proyección ilustrativa · Fondo <span id="sim-res-fondo">—</span></div>
+        <div class="sim-scenarios">
+          <div class="sim-sc"><div class="sim-sc-name">Escenario base</div><div class="sim-sc-val" id="sim-base">—</div><div class="sim-sc-sub" id="sim-base-pct">—</div></div>
+          <div class="sim-sc"><div class="sim-sc-name">Escenario optimista</div><div class="sim-sc-val" id="sim-opt">—</div><div class="sim-sc-sub" id="sim-opt-pct">—</div></div>
+        </div>
+        <div class="sim-bar-wrap"><div class="sim-bar" id="sim-bar"></div></div>
+        <div class="sim-frase" id="sim-frase">Calculando...</div>
+      </div>
+      <p style="font-size:11px;color:var(--ink3);margin-top:.75rem;font-style:italic;text-align:center;">Proyecciones ilustrativas para la demo. Rendimientos reales sujetos a nota técnica SFC.</p>
+      <button class="btn-next" onclick="startGen()" style="margin-top:1rem;">Crear mi carta de legado →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GENERANDO ══ -->
+<div class="screen" id="s-gen">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
+    <div class="gen-sym">✦</div>
+    <h2 class="gen-h">La IA está escribiendo<br>tu carta de legado</h2>
+    <p class="gen-s" id="gen-sub">Convirtiendo tu propósito en una promesa permanente</p>
+    <div class="gen-track"><div class="gen-fill" id="gen-fill"></div></div>
+    <div class="gen-log">
+      <p class="gen-li" id="gl1">Identificando el destinatario...</p>
+      <p class="gen-li" id="gl2">Ajustando el tono de la carta...</p>
+      <p class="gen-li" id="gl3">Vinculando con tu fondo <span id="gl-fondo"></span>...</p>
+      <p class="gen-li" id="gl4">Sellando el legado...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CARTA ══ -->
+<div class="screen has-nav" id="s-carta">
+  <div style="width:100%;max-width:560px;margin:0 auto;padding:2.5rem 2rem;">
+    <div class="carta-pre">
+      <p>✦ Tu carta de legado está lista</p>
+      <h2 id="carta-pre-titulo">Una promesa que ahora<br>vive en tu portafolio</h2>
+      <div class="carta-perfil-tag" id="carta-perfil-tag"></div>
+    </div>
+    <div class="carta-doc card">
+      <div class="carta-top">
+        <span class="carta-brand">Skandia Legado</span>
+        <div class="carta-meta-top">
+          <div class="carta-fecha" id="carta-fecha"></div>
+          <div class="carta-fondo-badge" id="carta-fondo-badge"></div>
+        </div>
+      </div>
+      <div class="carta-body">
+        <div class="carta-perfil-strip" id="carta-strip"></div>
+        <p class="carta-saludo" id="carta-saludo"></p>
+        <p class="carta-p" id="carta-p1"></p>
+        <p class="carta-p" id="carta-p2"></p>
+        <div class="carta-footer">
+          <div>
+            <p class="carta-firma-name" id="carta-firma"></p>
+            <p class="carta-firma-sub">Carta sellada hoy · Skandia Legado</p>
+          </div>
+          <div class="carta-meta-box" id="carta-meta-box">
+            <p class="carta-meta-label">Meta proyectada</p>
+            <p class="carta-meta-val" id="carta-meta-val"></p>
+            <p class="carta-meta-sub" id="carta-meta-sub"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-ol" onclick="goTo('s-notif')">Ver alertas →</button>
+      <button class="btn-gld" onclick="goTo('s-notif')">Guardar en mi perfil ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NOTIFICACIONES ══ -->
+<div class="screen has-nav" id="s-notif">
+  <div style="width:100%;max-width:900px;margin:0 auto;padding:2.5rem 2rem;">
+    <div class="notif-wrap">
+
+      <div class="notif-header">
+        <h2 class="notif-h">Así te cuida<br>Skandia Legado</h2>
+        <p class="notif-s">Sin alertas genéricas. En el momento exacto, el sistema activa tu carta — no un correo.</p>
+      </div>
+
+      <div class="notif-grid">
+
+        <!-- Tarjeta 1: inactividad -->
+        <div class="ncard">
+          <div class="ncard-top">
+            <div class="ncard-icon" style="background:#FFF3E0;">⏰</div>
+            <div class="ncard-meta">
+              <p class="ncard-label" style="color:#E65100;">Señal de abandono</p>
+              <p class="ncard-time">60 días sin actividad</p>
+            </div>
+          </div>
+          <div class="ncard-body">
+            <p class="ncard-msg" id="n1-msg"></p>
+            <p class="ncard-quote" id="n1-quote"></p>
+          </div>
+          <div style="padding:5px 14px;font-size:10px;color:#E65100;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-top:1px solid var(--bd);background:#FFF8F0;">⚡ Disparador: inactividad detectada</div>
+          <div class="ncard-cta">Ver mi carta completa <span>→</span></div>
+        </div>
+
+        <!-- Tarjeta 2: retiro -->
+        <div class="ncard">
+          <div class="ncard-top">
+            <div class="ncard-icon" style="background:#FFEBEE;">⚠️</div>
+            <div class="ncard-meta">
+              <p class="ncard-label" style="color:#C62828;">Riesgo de retiro</p>
+              <p class="ncard-time">Solicitud detectada</p>
+            </div>
+          </div>
+          <div class="ncard-body">
+            <p class="ncard-msg" id="n2-msg"></p>
+            <p class="ncard-quote" id="n2-quote"></p>
+          </div>
+          <div style="padding:5px 14px;font-size:10px;color:#C62828;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-top:1px solid var(--bd);background:#FFF5F5;">⚡ Disparador: intento de retiro</div>
+          <div class="ncard-cta">Mantener mi legado <span>→</span></div>
+        </div>
+
+        <!-- Tarjeta 3: hito + cross-sell -->
+        <div class="ncard">
+          <div class="ncard-top">
+            <div class="ncard-icon" style="background:#E8F5E9;">🎯</div>
+            <div class="ncard-meta">
+              <p class="ncard-label" style="color:var(--green);">Momento de proteger</p>
+              <p class="ncard-time">Hito de crecimiento</p>
+            </div>
+          </div>
+          <div class="ncard-body">
+            <p class="ncard-msg" id="n3-msg"></p>
+            <p class="ncard-quote" id="n3-quote"></p>
+          </div>
+          <div style="padding:5px 14px;font-size:10px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-top:1px solid var(--bd);background:#F2FAF0;">⚡ Disparador: hito $50M → cross-sell seguro de vida</div>
+          <div class="ncard-cta" style="color:var(--gold);" onclick="buildSeguro()">¿Qué pasa si tú no estás? Descúbrelo <span>→</span></div>
+        </div>
+
+      </div>
+      <button class="btn-restart" onclick="restart()">↺ Reiniciar demo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEGURO DE VIDA — Cross-sell ══ -->
+<div class="screen has-nav" id="s-seguro">
+  <div class="seg-hero">
+    <div class="seg-bg"></div>
+    <div class="seg-grain"></div>
+    <div class="seg-line-top"></div>
+    <div class="seg-content">
+
+      <div class="seg-urgency">Pregunta que el sistema activa automáticamente</div>
+
+      <div class="seg-question-wrap">
+        <p class="seg-q-label">Seguro de Vida Skandia</p>
+        <h2 class="seg-question">¿Qué pasa con esto<br>si <em>tú no estás</em>?</h2>
+        <p class="seg-patrimonio" id="seg-patrimonio-txt">
+          Construiste <strong id="seg-monto-txt">$50M</strong> para <strong id="seg-nombre-txt">tu familia</strong>.<br>
+          Sin un seguro de vida, ese dinero podría no llegar a quien debe.
+        </p>
+      </div>
+
+      <!-- Escenarios sin / con seguro -->
+      <div class="seg-scenarios">
+        <div class="seg-sc bad">
+          <span class="seg-sc-icon">💔</span>
+          <p class="seg-sc-label">Sin seguro de vida</p>
+          <p class="seg-sc-title">Tu legado queda expuesto</p>
+          <p class="seg-sc-desc">Deudas, impuestos y procesos legales pueden consumir gran parte de lo que construiste. Tu familia podría esperar meses para acceder al dinero.</p>
+        </div>
+        <div class="seg-sc good">
+          <span class="seg-sc-icon">🛡️</span>
+          <p class="seg-sc-label">Con seguro de vida Skandia</p>
+          <p class="seg-sc-title">Tu promesa llega completa</p>
+          <p class="seg-sc-desc">El capital asegurado se transfiere directamente a tus beneficiarios. Sin esperas. Sin pérdidas. Tu carta de legado se cumple — pase lo que pase.</p>
+        </div>
+      </div>
+
+      <!-- Cobertura incluida -->
+      <div class="seg-cover-wrap">
+        <p class="seg-cover-title">¿Qué cubre el Seguro de Vida Skandia?</p>
+        <div class="seg-cover-grid">
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">🏥</span>
+            <p class="seg-cover-label">Enfermedades graves diagnosticadas</p>
+          </div>
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">⚡</span>
+            <p class="seg-cover-label">Muerte por cualquier causa</p>
+          </div>
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">♿</span>
+            <p class="seg-cover-label">Incapacidad total y permanente</p>
+          </div>
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">👶</span>
+            <p class="seg-cover-label">Protección para beneficiarios menores</p>
+          </div>
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">📋</span>
+            <p class="seg-cover-label">Sin examen médico hasta $200M</p>
+          </div>
+          <div class="seg-cover-item">
+            <span class="seg-cover-icon">⚡</span>
+            <p class="seg-cover-label">Pago en menos de 30 días</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA principal -->
+      <div class="seg-cta-wrap">
+        <div class="seg-cta-text">
+          <p class="seg-cta-title" id="seg-cta-title">Protege el legado de tu familia</p>
+          <p class="seg-cta-sub">Desde <strong>$35.000/mes</strong> · Sin examen médico · Actívalo hoy desde la app</p>
+        </div>
+        <button class="btn-seg-primary" onclick="segBack()">
+          Activar ahora <span>→</span>
+        </button>
+      </div>
+
+      <p class="seg-back" onclick="segBack()">← Volver</p>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════
+   DATA
+════════════════════════════════ */
+const FONDOS = {
+  raiz:    { emoji:'🌱', name:'RAÍZ',    cls:'raiz',    tagline:'Para los que construyen desde cero',     perfil:'Conservador',         color:'var(--raiz)',    bg:'var(--raiz-bg)',
+             rates:{ 5:[.28,.35], 10:[.55,.70], 15:[.80,1.05], 20:[1.00,1.30] },
+             keys:['universidad','educación','estudiar','hijo','hija','niño','niña','colegio','estudios','carrera'] },
+  ancla:   { emoji:'⚓', name:'ANCLA',   cls:'ancla',   tagline:'Para los que protegen lo que ya tienen', perfil:'Moderado conservador', color:'var(--ancla)',   bg:'var(--ancla-bg)',
+             rates:{ 5:[.35,.50], 10:[.70,.90], 15:[1.00,1.30], 20:[1.30,1.70] },
+             keys:['jubilación','pensión','retiro','vejez','proteger','seguridad','tranquilidad','familia','padres','mamá','papá'] },
+  impulso: { emoji:'🔥', name:'IMPULSO', cls:'impulso', tagline:'Para los que quieren acelerar',          perfil:'Moderado agresivo',    color:'var(--impulso)',bg:'var(--impulso-bg)',
+             rates:{ 5:[.50,.70], 10:[.90,1.30], 15:[1.30,1.80], 20:[1.80,2.50] },
+             keys:['negocio','empresa','independencia','libertad','casa','vivienda','emprender','proyecto','startup','sueño'] },
+  cima:    { emoji:'✨', name:'CIMA',    cls:'cima',    tagline:'Para los que van por todo',              perfil:'Agresivo',             color:'var(--cima)',   bg:'var(--cima-bg)',
+             rates:{ 5:[.60,.90], 10:[1.20,1.80], 15:[1.80,2.60], 20:[2.80,4.00] },
+             keys:['multiplicar','riqueza','grande','máximo','ambicioso','todo','rápido','alto','viajar','mundo'] }
+};
+
+/* ════════════════════════════════
+   GÉNERO — detecta masculino/femenino por terminación del nombre
+════════════════════════════════ */
+function detectGenero(nombre) {
+  if (!nombre || nombre.length < 2) return 'Querido/a';
+  const n = nombre.trim().toLowerCase();
+  // nombres masculinos comunes con terminación engañosa
+  const masculinos = ['jose','jorge','felipe','grande','valle','irving','dante','andre','luke','mike','blake','lupe','pipe','bebe'];
+  if (masculinos.some(m => n === m || n.startsWith(m+' '))) return 'Querido';
+  // nombres femeninos comunes con terminación engañosa
+  const femeninos = ['isabel','mirabel','pilar','mar','flor','ester','hazel','rachel','sol','trinidad','noel','miel','luz'];
+  if (femeninos.some(f => n === f || n.startsWith(f+' '))) return 'Querida';
+  // regla general por última letra del primer nombre
+  const primer = n.split(' ')[0];
+  const ultima = primer[primer.length - 1];
+  const penultima = primer[primer.length - 2] || '';
+  if (ultima === 'a' && penultima !== 'u') return 'Querida'; // Sofia, Valentina, Sara
+  if (['o','s','l','r','n','d','x','k','e'].includes(ultima)) return 'Querido'; // Carlos, Miguel, Samuel
+  if (ultima === 'i' || primer.endsWith('ey') || primer.endsWith('ly')) return 'Querida'; // Yuli, Ashley
+  return 'Querido/a'; // fallback si no detecta
+}
+
+/* Perfiles de destinatario */
+const PERFILES = {
+  hijo: {
+    emoji:'👶', label:'Para un hijo / hija',
+    color:'var(--raiz)', bg:'var(--raiz-bg)',
+    keys:['hijo','hija','niño','niña','bebé','mi hijo','mi hija','sobrino','sobrina','pequeño','pequeña'],
+    detectNombre: raw => raw.replace(/^(mi\s+)?(hijo|hija|niño|niña|bebé)\s*/i,'').trim() || raw,
+    saludo: n => `${detectGenero(n)} ${n},`,
+    firma: () => 'Con todo mi amor',
+    strip: { icon:'👶', label:'Carta para tu hijo/a', desc:'Tono: protector y emocional' },
+    q2placeholder: 'Ej: estudiar donde quiera, sin preocupaciones económicas',
+    q2hint: 'Piensa en las puertas que quieres dejarle abiertas.',
+    q3placeholder: '¿Qué le dirías hoy a tu hijo/a?',
+    q3hint: 'Escríbele como si pudiera leerlo mañana.',
+    p1: (n,q2) => `Cuando escribo esto, pienso en todo lo que todavía no sabes de ti mismo/a. Empecé a ahorrar aquí porque quiero que tengas lo que yo nunca tuve: la libertad de elegir sin que el dinero sea el límite. Quiero que puedas ${q2.toLowerCase().replace(/^(quiero que |que )/i,'')}.`,
+    p2: (_,__,q3) => `"${q3}"`,
+    preTitle: 'Una promesa que ahora vive en tu portafolio',
+    n1: (n,f,q2) => `Hace 8 meses escribiste una carta para <strong>${n}</strong>. ${f.emoji} <strong>${f.name}</strong> lleva ese propósito — y creció <strong style="color:var(--green);">+$10.2M</strong> desde entonces.`,
+    n2: (n,f,q2,yr) => `Construiste un patrimonio para <strong>${n}</strong>. Si retiras hoy, ese futuro se detiene. Faltan <strong>${yr} años</strong> para la meta.`,
+    n3: (n,f) => `${f.emoji} <strong>${f.name}</strong> ya supera los <strong style="color:var(--green);">$50M</strong>. Si algo te pasara hoy, ¿cuánto de esto llegaría realmente a <strong>${n}</strong>?`
+  },
+  yo: {
+    emoji:'🪞', label:'Para tu yo del futuro',
+    color:'var(--cima)', bg:'var(--cima-bg)',
+    keys:['yo','mí mismo','mi mismo','retiro','pensión','jubilación','mi futuro','yo mismo','independencia financiera','libertad financiera'],
+    detectNombre: () => 'yo del futuro',
+    saludo: () => 'Querido yo del futuro,',
+    firma: () => 'Tu yo de hoy',
+    strip: { icon:'🪞', label:'Carta para ti mismo', desc:'Tono: reflexivo e íntimo' },
+    q2placeholder: 'Ej: retirarme a los 55, no depender de nadie, elegir cómo vivir',
+    q2hint: '¿Qué libertad te quieres dar en el futuro?',
+    q3placeholder: '¿Qué le dirías a la versión de ti que ya logró esto?',
+    q3hint: 'Escríbete desde hoy hacia ese momento.',
+    p1: (_,q2) => `Le escribo a la versión de mí que ha luchado por cumplir sus metas, que cada día da lo mejor de sí y que también supo cuándo detenerse para seguir adelante con más fuerza. Hoy comienzo a construir ese camino, porque quiero cumplir el sueño de lograr un ${q2.toLowerCase().replace(/^(quiero |que )/i,'')}. Cada mes que ahorro aquí es un voto de confianza en quien voy a ser.`,
+    p2: (_,__,q3) => `"${q3}"`,
+    preTitle: 'Una carta de ti para ti',
+    n1: (_,f) => `${f.emoji} <strong>${f.name}</strong> lleva 8 meses creciendo en silencio para ti. <strong style="color:var(--green);">+$10.2M</strong> más cerca de esa libertad que te prometiste.`,
+    n2: (_,f,q2,yr) => `Antes de retirar, recuerda: le escribiste a tu yo del futuro sobre esto. Faltan <strong>${yr} años</strong> para que esa versión de ti exista.`,
+    n3: (_,f) => `${f.emoji} <strong>${f.name}</strong> ya supera los <strong style="color:var(--green);">$50M</strong>. Si algo te pasara hoy, ¿quién cuida lo que construiste?`
+  },
+  pareja: {
+    emoji:'❤️', label:'Para tu pareja',
+    color:'var(--impulso)', bg:'var(--impulso-bg)',
+    keys:['esposa','esposo','pareja','amor','juntos','mi vida','cónyuge','compañero','compañera','mi amor'],
+    detectNombre: raw => raw.replace(/^(mi\s+)?(esposa|esposo|pareja|amor|vida)\s*/i,'').trim() || raw,
+    saludo: n => `Mi amor${n && n.length > 2 && !['mi','la','el'].includes(n.toLowerCase()) ? ', '+n : ''},`,
+    firma: () => 'Con todo lo que soy',
+    strip: { icon:'❤️', label:'Carta para tu pareja', desc:'Tono: cómplice y romántico' },
+    q2placeholder: 'Ej: que podamos viajar juntos sin preocupaciones, tener nuestra casa',
+    q2hint: '¿Qué quieren construir juntos?',
+    q3placeholder: '¿Qué le dirías hoy a esa persona que lo significa todo?',
+    q3hint: 'Lo que no siempre se dice, pero siempre se siente.',
+    p1: (n,q2) => `Esto es lo que construimos juntos, incluso en los meses que fue difícil. Empecé a ahorrar aquí porque quiero que podamos ${q2.toLowerCase().replace(/^(quiero que |que )/i,'')}. Cada peso guardado es una forma de decirte que apuesto por nosotros.`,
+    p2: (_,__,q3) => `"${q3}"`,
+    preTitle: 'Una promesa construida de a dos',
+    n1: (n,f) => `Lo que construyen juntos sigue creciendo. ${f.emoji} <strong>${f.name}</strong> sumó <strong style="color:var(--green);">+$10.2M</strong> en 8 meses — sin que hicieran nada.`,
+    n2: (n,f,q2,yr) => `Apostaron juntos por esto. Si retiras hoy, interrumpes algo que construyeron los dos. Faltan <strong>${yr} años</strong>.`,
+    n3: (n,f) => `${f.emoji} <strong>${f.name}</strong> ya supera los <strong style="color:var(--green);">$50M</strong>. ¿Qué pasaría con <strong>${n}</strong> si tú no estuvieras para proteger esto?`
+  },
+  padres: {
+    emoji:'🌿', label:'Para tus padres / familia',
+    color:'var(--ancla)', bg:'var(--ancla-bg)',
+    keys:['mamá','papá','padres','madre','padre','familia','abuela','abuelo','mis papás','mis padres'],
+    detectNombre: raw => raw.replace(/^(mis?\s+)?(mamá|papá|padres|madre|padre|familia)\s*/i,'').trim() || raw,
+    saludo: n => `Querida familia${n && n.length > 2 ? ', '+n : ''},`,
+    firma: () => 'Con gratitud y amor',
+    strip: { icon:'🌿', label:'Carta para tu familia', desc:'Tono: gratitud y devolución' },
+    q2placeholder: 'Ej: que mis padres puedan vivir tranquilos, sin preocuparse por dinero',
+    q2hint: '¿Qué quieres devolverle a quienes te dieron todo?',
+    q3placeholder: '¿Qué le dirías a tus seres queridos si pudieran leer esta carta?',
+    q3hint: 'La deuda de amor que nunca se termina de pagar.',
+    p1: (n,q2) => `Siempre me diste todo sin pedirme nada. Hoy empiezo a devolverte algo de eso. Ahorro aquí para que ${q2.toLowerCase().replace(/^(quiero que |que )/i,'')}. No es un número en una cuenta — es la forma en que te digo gracias sin palabras.`,
+    p2: (_,__,q3) => `"${q3}"`,
+    preTitle: 'Una deuda de amor que ahora tiene forma',
+    n1: (n,f) => `${f.emoji} <strong>${f.name}</strong> creció <strong style="color:var(--green);">+$10.2M</strong> en 8 meses. La promesa que le hiciste a tu familia avanza sola.`,
+    n2: (n,f,q2,yr) => `Empezaste esto para devolver lo que tu familia siempre te dio. Ese propósito sigue vivo. No lo detengas hoy.`,
+    n3: (n,f) => `${f.emoji} <strong>${f.name}</strong> ya supera los <strong style="color:var(--green);">$50M</strong>. Si algo te pasara, ¿tu familia sabría que esto es para ellos?`
+  },
+  proyecto: {
+    emoji:'🚀', label:'Para un proyecto / sueño',
+    color:'var(--impulso)', bg:'var(--impulso-bg)',
+    keys:['negocio','empresa','proyecto','sueño','emprender','startup','idea','marca','local','tienda','viaje'],
+    detectNombre: raw => raw,
+    saludo: n => `Para el día que ${n} sea real,`,
+    firma: () => 'Quien apostó primero',
+    strip: { icon:'🚀', label:'Carta para tu sueño', desc:'Tono: visionario y comprometido' },
+    q2placeholder: 'Ej: lanzar mi negocio, comprar el local, hacer el viaje que siempre postergué',
+    q2hint: '¿Qué pasa el día que esto por fin ocurre?',
+    q3placeholder: '¿Qué le dirías al sueño que todavía no existe?',
+    q3hint: 'Cuéntale por qué merece ser real.',
+    p1: (n,q2) => `Hoy le apuesto en serio. Cada mes que ahorro aquí es un voto de confianza en algo que todavía no existe, pero que sé que va a pasar. Quiero ${q2.toLowerCase().replace(/^(quiero |que )/i,'')}. No porque sea fácil, sino porque me lo prometí.`,
+    p2: (_,__,q3) => `"${q3}"`,
+    preTitle: 'Una apuesta por lo que todavía no existe',
+    n1: (n,f) => `${f.emoji} <strong>${f.name}</strong> creció <strong style="color:var(--green);">+$10.2M</strong> en 8 meses. Tu apuesta más temprana ya tiene retorno.`,
+    n2: (n,f,q2,yr) => `Le apostaste en serio a esto. Retirarte hoy sería la única decisión que no podrías deshacer. Faltan <strong>${yr} años</strong>.`,
+    n3: (n,f) => `${f.emoji} <strong>${f.name}</strong> ya supera los <strong style="color:var(--green);">$50M</strong>. Construiste algo real. ¿Quién lo cuida si tú no puedes?`
+  }
+};
+
+/* ════════════════════════════════
+   STATE
+════════════════════════════════ */
+let ST = { fondo:'raiz', perfil:'yo', nombre:'', yr:5, monto:500000, q1:'', q2:'', q3:'', simBase:0, simOpt:0 };
+
+/* ════════════════════════════════
+   NAV
+════════════════════════════════ */
+const ALL_S = ['s-splash','s-q1','s-q2','s-q3','s-fondo','s-sim','s-gen','s-carta','s-notif','s-seguro','s-dashboard','s-carta-existente'];
+const NAV_LABELS = {'s-q1':'Paso 1 de 3','s-q2':'Paso 2 de 3','s-q3':'Paso 3 de 3','s-fondo':'Tu fondo','s-sim':'Simulador','s-carta':'Tu carta','s-notif':'Alertas','s-seguro':'Seguro de vida','s-dashboard':'Mi cuenta','s-carta-existente':'Mi carta'};
+const SHOW_NAV = new Set(['s-q1','s-q2','s-q3','s-fondo','s-sim','s-carta','s-notif','s-seguro','s-dashboard','s-carta-existente']);
+const BADGE_S  = new Set(['s-fondo','s-sim','s-carta','s-notif','s-seguro','s-dashboard','s-carta-existente']);
+
+function goTo(id) {
+  ALL_S.forEach(s => { const el = document.getElementById(s); el.classList.remove('active'); el.style.display='none'; });
+  const t = document.getElementById(id); t.style.display='flex'; t.classList.add('active');
+  const nav = document.getElementById('nav');
+  if (SHOW_NAV.has(id)) {
+    nav.classList.add('show');
+    document.getElementById('nav-step').textContent = NAV_LABELS[id]||'';
+    const badge = document.getElementById('nav-fondo-badge');
+    if (BADGE_S.has(id) && ST.fondo) {
+      const f = FONDOS[ST.fondo];
+      badge.textContent = f.emoji+' '+f.name;
+      badge.style.cssText = `display:inline-block;background:${f.bg};color:${f.color};`;
+    } else { badge.style.display='none'; }
+  } else { nav.classList.remove('show'); }
+  window.scrollTo(0,0);
+  if(id==='s-dashboard') initDashboard();
+}
+
+/* ════════════════════════════════
+   DETECT PERFIL
+════════════════════════════════ */
+function detectPerfil(txt) {
+  const t = txt.toLowerCase();
+  for (const [key, p] of Object.entries(PERFILES)) {
+    if (p.keys.some(k => t.includes(k))) return key;
+  }
+  return 'yo'; // default
+}
+
+function extractNombre(q1raw, perfilKey) {
+  const p = PERFILES[perfilKey];
+  const cleaned = q1raw.trim();
+  const n = p.detectNombre(cleaned);
+  if (!n || n.length < 2) return cleaned;
+  // capitalize first word
+  return n.split(' ').map((w,i) => i===0 ? w.charAt(0).toUpperCase()+w.slice(1).toLowerCase() : w).join(' ');
+}
+
+/* ════════════════════════════════
+   Q1 — live perfil preview
+════════════════════════════════ */
+function onQ1() {
+  const val = document.getElementById('q1').value.trim();
+  document.getElementById('b1').disabled = val.length < 2;
+  const preview = document.getElementById('q1-preview');
+  if (val.length >= 3) {
+    const pKey = detectPerfil(val);
+    const p = PERFILES[pKey];
+    preview.style.cssText = `display:flex;background:${p.bg};color:${p.color};border-color:${p.color};`;
+    preview.innerHTML = `<span style="font-size:18px;">${p.emoji}</span><span>${p.label}</span>`;
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+/* ════════════════════════════════
+   Q2/Q3 adapt placeholders
+════════════════════════════════ */
+function adaptQ2Q3() {
+  const pKey = detectPerfil(document.getElementById('q1').value);
+  const p = PERFILES[pKey];
+  document.getElementById('q2').placeholder = p.q2placeholder;
+  document.getElementById('q2-hint').textContent = p.q2hint;
+  document.getElementById('q3').placeholder = p.q3placeholder;
+  document.getElementById('q3-hint').textContent = p.q3hint;
+  // adapt q2 question label
+  const q2Labels = {
+    hijo:'¿Qué quieres que pueda\nhacer con este dinero?',
+    yo:'¿Qué quieres poder hacer\ntú con este dinero?',
+    pareja:'¿Qué quieren poder hacer\njuntos con este dinero?',
+    padres:'¿Qué quieres que tu familia\npueda hacer con este legado?',
+    proyecto:'¿Qué pasará el día que\neste sueño sea realidad?'
+  };
+  document.getElementById('q2-txt').textContent = q2Labels[pKey] || q2Labels.yo;
+  const q3Labels = {
+    hijo:'¿Qué le dirías hoy\na esa persona?',
+    yo:'¿Qué le dirías a tu\nyo del futuro?',
+    pareja:'¿Qué le dirías hoy\na quien lo significa todo?',
+    padres:'¿Qué le dirías a quienes\nte dieron todo?',
+    proyecto:'¿Qué le dirías al sueño\nque todavía no existe?'
+  };
+  document.getElementById('q3-txt').textContent = q3Labels[pKey] || q3Labels.yo;
+}
+
+/* ════════════════════════════════
+   DETECT FONDO
+════════════════════════════════ */
+function detectFondo(txt) {
+  const t = txt.toLowerCase();
+  let scores = { raiz:0, ancla:0, impulso:0, cima:0 };
+  Object.entries(FONDOS).forEach(([k,f]) => { f.keys.forEach(kw => { if(t.includes(kw)) scores[k]++; }); });
+  // perfil hints
+  const pKey = ST.perfil;
+  if (pKey === 'hijo')    scores.raiz    += 2;
+  if (pKey === 'padres')  scores.ancla   += 2;
+  if (pKey === 'pareja')  scores.impulso += 1;
+  if (pKey === 'proyecto')scores.impulso += 2;
+  if (pKey === 'yo')      scores.cima    += 1;
+  return Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+}
+
+/* ════════════════════════════════
+   CALC FONDO
+════════════════════════════════ */
+function calcFondo() {
+  ST.q1 = document.getElementById('q1').value.trim();
+  ST.q2 = document.getElementById('q2').value.trim();
+  ST.q3 = document.getElementById('q3').value.trim();
+  ST.perfil = detectPerfil(ST.q1);
+  ST.nombre = extractNombre(ST.q1, ST.perfil);
+  ST.fondo  = detectFondo(ST.q1+' '+ST.q2+' '+ST.q3);
+  renderFondo();
+  goTo('s-fondo');
+}
+
+function renderFondo() {
+  const f = FONDOS[ST.fondo];
+  const p = PERFILES[ST.perfil];
+  const hero = document.getElementById('fondo-hero');
+  hero.className = 'fondo-hero '+f.cls;
+  document.getElementById('fondo-emoji').textContent = f.emoji;
+  document.getElementById('fondo-name').textContent  = f.name;
+  document.getElementById('fondo-tagline').textContent = f.tagline;
+
+  const reasons = {
+    raiz:`Tu propósito necesita paciencia y crecimiento sostenido. RAÍZ invierte en renta fija colombiana — crece de forma sólida y predecible. Ideal para metas de 10 a 20 años donde la estabilidad es clave.`,
+    ancla:`Tu propósito habla de proteger a quienes amas. ANCLA equilibra seguridad y crecimiento moderado — para quienes quieren dormir tranquilos sabiendo que su patrimonio está resguardado.`,
+    impulso:`Tu visión requiere movimiento. IMPULSO combina renta fija y variable para acelerar sin perder control — para metas ambiciosas con horizonte de 10 a 15 años.`,
+    cima:`Tu propósito es grande y el tiempo está de tu lado. CIMA invierte en renta variable global para maximizar el retorno a largo plazo — para quienes toleran la volatilidad porque saben adónde van.`
+  };
+  document.getElementById('fondo-reason').textContent = reasons[ST.fondo];
+
+  const otros = Object.entries(FONDOS).filter(([k])=>k!==ST.fondo);
+  document.getElementById('fondo-otros').innerHTML = otros.map(([k,ff])=>
+    `<div class="fondo-otro ${k}" onclick="selectFondo('${k}')">
+      <div class="fo-emoji">${ff.emoji}</div>
+      <div class="fo-name">${ff.name}</div>
+      <div class="fo-perfil">${ff.perfil}</div>
+    </div>`).join('');
+
+  document.getElementById('sim-badge').textContent = f.emoji+' '+f.name+' · '+f.perfil;
+  document.getElementById('sim-badge').style.cssText = `background:${f.bg};color:${f.color};display:inline-flex;`;
+  document.getElementById('sim-res-fondo').textContent = f.name;
+  simCalc();
+}
+
+function selectFondo(k) { ST.fondo=k; renderFondo(); }
+
+/* ════════════════════════════════
+   SIMULADOR
+════════════════════════════════ */
+function setYr(yr) {
+  ST.yr = yr;
+  document.querySelectorAll('.btn-yr').forEach(b=>b.classList.toggle('active',+b.dataset.yr===yr));
+  simCalc();
+}
+
+function fmt(n) {
+  if(n>=1e9) return '$'+(n/1e9).toFixed(1)+'B';
+  if(n>=1e6) return '$'+Math.round(n/1e6)+'M';
+  return '$'+Math.round(n/1e3)+'K';
+}
+
+function simCalc() {
+  const monto = +document.getElementById('sim-monto').value;
+  ST.monto = monto;
+  document.getElementById('sim-monto-val').textContent = '$'+monto.toLocaleString('es-CO')+' / mes';
+  const f = FONDOS[ST.fondo];
+  const [rL,rH] = f.rates[ST.yr]||f.rates[20];
+  const aportado = monto*12*ST.yr;
+  ST.simBase = aportado*(1+rL);
+  ST.simOpt  = aportado*(1+rH);
+  document.getElementById('sim-base').textContent = fmt(ST.simBase);
+  document.getElementById('sim-base-pct').textContent = '+'+Math.round(rL*100)+'% acumulado';
+  document.getElementById('sim-opt').textContent  = fmt(ST.simOpt);
+  document.getElementById('sim-opt-pct').textContent  = '+'+Math.round(rH*100)+'% acumulado';
+  const pct = Math.min(93, 18+(rL/4)*75);
+  document.getElementById('sim-bar').style.cssText = `width:${pct}%;background:${f.color};`;
+  const p = PERFILES[ST.perfil];
+  const frases = {
+    hijo:     ()=>`En ${ST.yr} años, el futuro de <strong>${ST.nombre}</strong> podría valer entre <strong>${fmt(ST.simBase)} y ${fmt(ST.simOpt)}</strong>.`,
+    yo:       ()=>`En ${ST.yr} años, <strong>tu yo del futuro</strong> podría disponer de entre <strong>${fmt(ST.simBase)} y ${fmt(ST.simOpt)}</strong>.`,
+    pareja:   ()=>`En ${ST.yr} años, lo que construyen juntos podría valer entre <strong>${fmt(ST.simBase)} y ${fmt(ST.simOpt)}</strong>.`,
+    padres:   ()=>`En ${ST.yr} años, el cuidado de tu familia podría alcanzar entre <strong>${fmt(ST.simBase)} y ${fmt(ST.simOpt)}</strong>.`,
+    proyecto: ()=>`En ${ST.yr} años, tu sueño podría estar respaldado por entre <strong>${fmt(ST.simBase)} y ${fmt(ST.simOpt)}</strong>.`
+  };
+  document.getElementById('sim-frase').innerHTML = (frases[ST.perfil]||frases.yo)();
+}
+
+/* ════════════════════════════════
+   GENERAR
+════════════════════════════════ */
+function startGen() {
+  goTo('s-gen');
+  const f = FONDOS[ST.fondo];
+  document.getElementById('gl-fondo').textContent = f.name;
+  const fill = document.getElementById('gen-fill');
+  ['gl1','gl2','gl3','gl4'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  fill.style.width='0%';
+  let pct=0;
+  const iv = setInterval(()=>{
+    pct+=1.8; fill.style.width=Math.min(100,pct)+'%';
+    if(pct>20)document.getElementById('gl1').classList.add('on');
+    if(pct>45)document.getElementById('gl2').classList.add('on');
+    if(pct>68)document.getElementById('gl3').classList.add('on');
+    if(pct>88)document.getElementById('gl4').classList.add('on');
+    if(pct>=100){clearInterval(iv);setTimeout(buildCarta,400);}
+  },35);
+}
+
+/* ════════════════════════════════
+   CARTA
+════════════════════════════════ */
+function buildCarta() {
+  const f = FONDOS[ST.fondo];
+  const p = PERFILES[ST.perfil];
+  const hoy = new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});
+  const anoFin = new Date().getFullYear()+ST.yr;
+
+  // header
+  document.getElementById('carta-fecha').textContent = hoy;
+  document.getElementById('carta-fondo-badge').textContent = f.emoji+' '+f.name;
+  document.getElementById('carta-fondo-badge').style.cssText = `background:${f.bg};color:${f.color};`;
+  document.getElementById('carta-pre-titulo').innerHTML = p.preTitle;
+
+  // perfil tag en pre
+  const ptag = document.getElementById('carta-perfil-tag');
+  ptag.textContent = p.emoji+' '+p.label;
+  ptag.style.cssText = `background:${p.bg};color:${p.color};display:inline-flex;`;
+
+  // strip
+  const strip = document.getElementById('carta-strip');
+  strip.innerHTML = `<span class="carta-perfil-icon">${p.strip.icon}</span><div><div class="carta-perfil-label" style="color:${p.color};">${p.strip.label}</div><div class="carta-perfil-desc" style="color:${p.color};">${p.strip.desc}</div></div>`;
+  strip.style.cssText = `background:${p.bg};border-radius:6px;padding:.75rem 1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;`;
+
+  // saludo
+  document.getElementById('carta-saludo').textContent = p.saludo(ST.nombre);
+  // párrafos
+  const p1el = document.getElementById('carta-p1');
+  p1el.textContent = p.p1(ST.nombre, ST.q2, ST.q3);
+  p1el.className = 'carta-p';
+  const p2el = document.getElementById('carta-p2');
+  p2el.textContent = p.p2(ST.nombre, ST.q2, ST.q3);
+  p2el.className = 'carta-p quote';
+  // firma
+  document.getElementById('carta-firma').textContent = p.firma();
+  // meta
+  document.getElementById('carta-meta-val').textContent = fmt(ST.simBase)+' – '+fmt(ST.simOpt);
+  document.getElementById('carta-meta-val').style.color = f.color;
+  document.getElementById('carta-meta-sub').textContent = f.emoji+' '+f.name+' · Meta '+anoFin;
+  document.getElementById('carta-meta-box').style.background = f.bg;
+
+  // notificaciones
+  document.getElementById('n1-msg').innerHTML = p.n1(ST.nombre, f, ST.q2, ST.yr);
+  document.getElementById('n1-quote').textContent = `"${ST.q3.slice(0,75)}${ST.q3.length>75?'…':''}"`;
+  document.getElementById('n2-msg').innerHTML = p.n2(ST.nombre, f, ST.q2, ST.yr);
+  document.getElementById('n2-quote').textContent = `"${ST.q2}"`;
+  document.getElementById('n3-msg').innerHTML = p.n3(ST.nombre, f, ST.q2, ST.yr);
+  document.getElementById('n3-quote').textContent = `Un seguro de vida Skandia garantiza que ${ST.simBase > 0 ? fmt(ST.simBase) : 'este patrimonio'} llegue a quien debe llegar — pase lo que pase.`;
+
+  goTo('s-carta');
+}
+
+/* ════════════════════════════════
+   SEGURO — personaliza y navega
+════════════════════════════════ */
+function buildSeguro(fromDash) {
+  ST.fromDashboard = !!fromDash;
+  const f = FONDOS[ST.fondo];
+  const p = PERFILES[ST.perfil];
+  const monto = ST.simBase > 0 ? fmt(ST.simBase) : '$54M';
+  const nombre = ST.nombre || 'Sofía';
+
+  document.getElementById('seg-monto-txt').textContent = monto;
+  document.getElementById('seg-nombre-txt').textContent = nombre;
+
+  const ctaTitles = {
+    hijo:     `Protege lo que construiste para ${nombre}`,
+    yo:       `Protege la libertad que te prometiste`,
+    pareja:   `Protege lo que construyeron juntos`,
+    padres:   `Protege el regalo que le das a tu familia`,
+    proyecto: `Protege el capital de tu sueño`
+  };
+  document.getElementById('seg-cta-title').textContent =
+    ST.fromDashboard ? `Protege el legado de Sofía` : (ctaTitles[ST.perfil] || ctaTitles.hijo);
+
+  goTo('s-seguro');
+}
+
+function segBack() {
+  goTo(ST.fromDashboard ? 's-dashboard' : 's-notif');
+}
+
+
+/* ════════════════════════════════
+   DASHBOARD
+════════════════════════════════ */
+function initDashboard() {
+  document.getElementById('dash-fecha-hdr').textContent =
+    new Date().toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const score = 68;
+  const fill = document.getElementById('dash-score-fill');
+  setTimeout(()=>{ fill.style.width = score+'%'; },300);
+  document.getElementById('dash-score-val').textContent = score+'/100';
+  const stat = document.getElementById('dash-score-status');
+  const desc = document.getElementById('dash-score-desc');
+  fill.style.background='linear-gradient(90deg,#C49A3C,#E8C050)';
+  stat.textContent='🟡 En riesgo';
+  stat.style.cssText='background:var(--gold3);color:#8B6A22;font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;';
+  desc.textContent='2 pagos ausentes · La IA recomienda acción inmediata';
+  document.getElementById('dash-fondo-hdr').textContent='🌱 RAÍZ · Conservador · $500.000/mes';
+}
+function showPausa(){ document.getElementById('pausa-wrap').style.display='block'; }
+function hidePausa(){ document.getElementById('pausa-wrap').style.display='none'; }
+function copyRef(){
+  const txt='https://skandia.co/legado?ref=CARLOS2026';
+  navigator.clipboard.writeText(txt).catch(()=>{});
+  const el=document.getElementById('ref-copied');
+  el.textContent='✓ Enlace copiado: '+txt;
+  el.style.cssText='color:var(--green);display:block;font-size:11px;text-align:center;margin-top:.5rem;';
+  setTimeout(()=>{el.style.display='none';},3000);
+}
+
+function chk(inp,btn){ document.getElementById(btn).disabled = document.getElementById(inp).value.trim().length<3; }
+
+/* ════════════════════════════════
+   COMPARTIR CARTA
+════════════════════════════════ */
+const CARTA_TEXT = `Carta de Legado · Skandia\n\n"Querida Sofía, cuando escribo esto, tienes 6 años... Quiero que puedas estudiar donde quieras, sin deudas. Que la vida no te ponga límites que el dinero pueda quitar."\n\n🌱 Fondo RAÍZ · Meta $130M–$143M · 2039\nSkandia Legado — skandia.co/legado`;
+
+function showPanelSkandiaScreen(){
+  ALL_S.forEach(s=>{const el=document.getElementById(s);if(el){el.classList.remove('active');el.style.display='none';}});
+  const panel=document.getElementById('s-panel');
+  panel.style.display='flex';
+  document.getElementById('nav').classList.remove('show');
+}
+function hidePanelSkandiaScreen(){
+  document.getElementById('s-panel').style.display='none';
+  goTo('s-dashboard');
+}
+
+function shareWhatsApp(){
+  window.open('https://wa.me/?text='+encodeURIComponent(CARTA_TEXT),'_blank');
+}
+function shareMail(){
+  window.open('mailto:?subject=Mi carta de legado - Skandia&body='+encodeURIComponent(CARTA_TEXT),'_blank');
+}
+function shareCopy(){
+  navigator.clipboard.writeText(CARTA_TEXT).catch(()=>{});
+  const el=document.getElementById('share-confirm');
+  el.textContent='✓ Carta copiada al portapapeles';
+  el.style.display='block';
+  setTimeout(()=>{el.style.display='none';},3000);
+}
+
+function restart(){
+  ['q1','q2','q3'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['b1','b2','b3'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=true;});
+  document.getElementById('q1-preview').style.display='none';
+  document.getElementById('gen-fill').style.width='0%';
+  ST={fondo:'raiz',perfil:'yo',nombre:'',yr:5,monto:500000,q1:'',q2:'',q3:'',simBase:0,simOpt:0,fromDashboard:false};
+  goTo('s-splash');
+}
+
+/* intercept Q1 → next btn goes to Q2 and adapts it */
+document.getElementById('b1').addEventListener('click', function(e){
+  e.preventDefault();
+  adaptQ2Q3();
+  goTo('s-q2');
+}, true);
+
+/* init */
+goTo('s-splash');
+setYr(5);
+</script>
+
+<!-- ══ PANEL SKANDIA — Vista interna ══ -->
+<style>
+#s-panel{align-items:flex-start;padding:0;background:#F6F3EE;min-height:100vh;}
+.panel-nav{background:#fff;border-bottom:1px solid var(--bd);padding:12px 2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 6px rgba(24,20,15,.05);}
+.panel-nav-brand{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ink);}
+.panel-nav-brand span{color:var(--gold);}
+.panel-nav-badge{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:var(--gold3);color:#8B6A22;border:1px solid var(--gold2);padding:4px 10px;border-radius:20px;}
+.panel-nav .btn-volver{display:flex;align-items:center;gap:6px;background:var(--cream2);color:var(--ink2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;border:1px solid var(--bd);border-radius:6px;padding:6px 14px;cursor:pointer;transition:all .2s;}
+.panel-nav .btn-volver:hover{background:var(--cream);color:var(--ink);}
+.panel-wrap{max-width:1100px;margin:0 auto;padding:2rem;width:100%;}
+.panel-h{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--ink);margin-bottom:.3rem;}
+.panel-sub{font-size:13px;color:var(--ink3);margin-bottom:1.75rem;}
+.panel-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem;}
+.panel-kpi{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:1.1rem 1.25rem;box-shadow:0 1px 6px rgba(24,20,15,.04);}
+.panel-kpi-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:.2rem;}
+.panel-kpi-label{font-size:11px;color:var(--ink3);letter-spacing:.05em;}
+.panel-kpi-delta{font-size:12px;font-weight:500;margin-top:.3rem;}
+.panel-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px;}
+.panel-card{background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(24,20,15,.04);}
+.panel-card-head{padding:.8rem 1.25rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;background:var(--cream);}
+.panel-card-title{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);}
+.panel-card-body{padding:1.1rem 1.25rem;}
+/* tabla */
+.ptable{width:100%;border-collapse:collapse;}
+.ptable th{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:.4rem .6rem;text-align:left;border-bottom:1px solid var(--bd);}
+.ptable td{font-size:12.5px;color:var(--ink);padding:.55rem .6rem;border-bottom:1px solid var(--bd);vertical-align:middle;}
+.ptable tr:last-child td{border-bottom:none;}
+.ptable tr:hover td{background:var(--cream);}
+.risk-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;}
+.risk-alto{background:#FFEBEE;color:#C62828;}
+.risk-medio{background:var(--gold3);color:#8B6A22;}
+.risk-bajo{background:var(--green2);color:var(--green);}
+.ptable .btn-intervenir{font-size:11px;font-weight:500;padding:4px 10px;background:var(--gold3);color:#8B6A22;border:1px solid var(--gold2);border-radius:6px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.ptable .btn-intervenir:hover{background:var(--gold2);}
+/* embudo */
+.panel-funnel-row{display:flex;align-items:center;gap:10px;padding:.55rem 0;border-bottom:1px solid var(--bd);}
+.panel-funnel-row:last-child{border-bottom:none;}
+.panel-funnel-label{font-size:12px;color:var(--ink);flex:1;}
+.panel-funnel-bar{height:6px;background:var(--cream2);border-radius:3px;width:120px;overflow:hidden;}
+.panel-funnel-fill{height:100%;border-radius:3px;}
+.panel-funnel-val{font-size:12px;font-weight:600;color:var(--ink);min-width:36px;text-align:right;}
+/* acciones IA */
+.panel-action{display:flex;align-items:flex-start;gap:10px;padding:.65rem 0;border-bottom:1px solid var(--bd);}
+.panel-action:last-child{border-bottom:none;}
+.panel-action-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.panel-action-txt{font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.5;}
+.panel-action-txt span{font-size:11px;color:var(--ink3);font-weight:400;display:block;margin-top:2px;}
+.panel-back{font-size:12px;color:var(--ink3);cursor:pointer;transition:color .2s;padding:.5rem 0;display:inline-block;margin-top:1rem;}
+.panel-back:hover{color:var(--ink);}
+</style>
+
+<div id="s-panel" style="display:none;flex-direction:column;">
+  <div class="panel-nav">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button onclick="hidePanelSkandiaScreen()" class="btn-volver">
+        ← Volver
+      </button>
+      <span class="panel-nav-brand">Skandia <span>Analytics</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="panel-nav-badge">Vista interna Skandia</span>
+      <span style="font-size:12px;color:rgba(237,232,223,.4);">Actualizado: hace 2 min</span>
+    </div>
+  </div>
+
+  <div class="panel-wrap">
+    <h2 class="panel-h">Panel de Predicciones IA</h2>
+    <p class="panel-sub">Monitoreo en tiempo real de clientes en riesgo · Motor de retención automatizado</p>
+
+    <!-- KPIs -->
+    <div class="panel-kpis">
+      <div class="panel-kpi">
+        <p class="panel-kpi-val">1.247</p>
+        <p class="panel-kpi-label">Clientes activos</p>
+        <p class="panel-kpi-delta" style="color:var(--green);">↑ +38 este mes</p>
+      </div>
+      <div class="panel-kpi">
+        <p class="panel-kpi-val" style="color:#C62828;">84</p>
+        <p class="panel-kpi-label">En riesgo crítico</p>
+        <p class="panel-kpi-delta" style="color:#C62828;">↑ +12 vs semana pasada</p>
+      </div>
+      <div class="panel-kpi">
+        <p class="panel-kpi-val" style="color:#8B6A22;">213</p>
+        <p class="panel-kpi-label">En riesgo medio</p>
+        <p class="panel-kpi-delta" style="color:var(--ink3);">Sin cambio significativo</p>
+      </div>
+      <div class="panel-kpi">
+        <p class="panel-kpi-val" style="color:var(--green);">73%</p>
+        <p class="panel-kpi-label">Tasa de retención YTD</p>
+        <p class="panel-kpi-delta" style="color:var(--green);">↑ +8pp vs año anterior</p>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <!-- tabla clientes en riesgo -->
+      <div class="panel-card">
+        <div class="panel-card-head">
+          <span style="font-size:14px;">🔴</span>
+          <span class="panel-card-title">Clientes prioritarios — intervención inmediata</span>
+        </div>
+        <div class="panel-card-body" style="padding:.5rem 1rem;">
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Fondo</th>
+                <th>Riesgo</th>
+                <th>Señal principal</th>
+                <th>Score</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Carlos M.</strong><br><span style="font-size:10px;color:rgba(237,232,223,.4);">3 años · $54M</span></td>
+                <td>🌱 RAÍZ</td>
+                <td><span class="risk-badge risk-alto">Alto</span></td>
+                <td style="font-size:11.5px;color:var(--ink3);">2 pagos ausentes + 45d sin portal</td>
+                <td style="color:#C62828;font-weight:600;">72</td>
+                <td><button class="btn-intervenir">Enviar carta →</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ana R.</strong><br><span style="font-size:10px;color:rgba(237,232,223,.4);">1 año · $12M</span></td>
+                <td>🔥 IMPULSO</td>
+                <td><span class="risk-badge risk-alto">Alto</span></td>
+                <td style="font-size:11.5px;color:var(--ink3);">Reducción de aporte 60%</td>
+                <td style="color:#C62828;font-weight:600;">68</td>
+                <td><button class="btn-intervenir">Enviar carta →</button></td>
+              </tr>
+              <tr>
+                <td><strong>Luis P.</strong><br><span style="font-size:10px;color:rgba(237,232,223,.4);">2 años · $31M</span></td>
+                <td>⚓ ANCLA</td>
+                <td><span class="risk-badge risk-medio">Medio</span></td>
+                <td style="font-size:11.5px;color:var(--ink3);">Consulta de retiro registrada</td>
+                <td style="color:#8B6A22;font-weight:600;">54</td>
+                <td><button class="btn-intervenir">Enviar carta →</button></td>
+              </tr>
+              <tr>
+                <td><strong>María T.</strong><br><span style="font-size:10px;color:rgba(237,232,223,.4);">5 años · $98M</span></td>
+                <td>✨ CIMA</td>
+                <td><span class="risk-badge risk-medio">Medio</span></td>
+                <td style="font-size:11.5px;color:var(--ink3);">Sin aporte en 35 días</td>
+                <td style="color:#8B6A22;font-weight:600;">48</td>
+                <td><button class="btn-intervenir">Enviar carta →</button></td>
+              </tr>
+              <tr>
+                <td><strong>Jorge B.</strong><br><span style="font-size:10px;color:rgba(237,232,223,.4);">6 meses · $8M</span></td>
+                <td>🌱 RAÍZ</td>
+                <td><span class="risk-badge risk-bajo">Bajo</span></td>
+                <td style="font-size:11.5px;color:var(--ink3);">Pago irregular primer mes</td>
+                <td style="color:var(--green);font-weight:600;">28</td>
+                <td><button class="btn-intervenir">Monitorear</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- columna derecha -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+
+        <!-- embudo de retención -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <span style="font-size:14px;">📊</span>
+            <span class="panel-card-title">Embudo de retención</span>
+          </div>
+          <div class="panel-card-body">
+            <div class="panel-funnel-row">
+              <span class="panel-funnel-label">Cartas enviadas</span>
+              <div class="panel-funnel-bar"><div class="panel-funnel-fill" style="width:100%;background:#C49A3C;"></div></div>
+              <span class="panel-funnel-val">318</span>
+            </div>
+            <div class="panel-funnel-row">
+              <span class="panel-funnel-label">Cartas abiertas</span>
+              <div class="panel-funnel-bar"><div class="panel-funnel-fill" style="width:74%;background:#C49A3C;"></div></div>
+              <span class="panel-funnel-val">236</span>
+            </div>
+            <div class="panel-funnel-row">
+              <span class="panel-funnel-label">Pagos retomados</span>
+              <div class="panel-funnel-bar"><div class="panel-funnel-fill" style="width:52%;background:#6FD4A0;"></div></div>
+              <span class="panel-funnel-val">165</span>
+            </div>
+            <div class="panel-funnel-row">
+              <span class="panel-funnel-label">Pausas activas</span>
+              <div class="panel-funnel-bar"><div class="panel-funnel-fill" style="width:18%;background:#E8C050;"></div></div>
+              <span class="panel-funnel-val">57</span>
+            </div>
+            <div class="panel-funnel-row">
+              <span class="panel-funnel-label">Cancelaciones</span>
+              <div class="panel-funnel-bar"><div class="panel-funnel-fill" style="width:8%;background:#F08080;"></div></div>
+              <span class="panel-funnel-val">26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- acciones automáticas IA -->
+        <div class="panel-card">
+          <div class="panel-card-head">
+            <span style="font-size:14px;">🤖</span>
+            <span class="panel-card-title">Acciones automáticas hoy</span>
+          </div>
+          <div class="panel-card-body">
+            <div class="panel-action">
+              <div class="panel-action-dot" style="background:#6FD4A0;"></div>
+              <div class="panel-action-txt">24 cartas enviadas automáticamente
+                <span>Disparador: inactividad 60 días</span>
+              </div>
+            </div>
+            <div class="panel-action">
+              <div class="panel-action-dot" style="background:#6FD4A0;"></div>
+              <div class="panel-action-txt">8 pausas ofrecidas antes de retiro
+                <span>Disparador: intento de retiro detectado</span>
+              </div>
+            </div>
+            <div class="panel-action">
+              <div class="panel-action-dot" style="background:#C49A3C;"></div>
+              <div class="panel-action-txt">12 cross-sells de seguro de vida
+                <span>Disparador: hito $50M alcanzado</span>
+              </div>
+            </div>
+            <div class="panel-action">
+              <div class="panel-action-dot" style="background:#F08080;"></div>
+              <div class="panel-action-txt">3 clientes requieren llamada agente
+                <span>Score crítico &gt;80 — sin respuesta digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <span class="panel-back" onclick="hidePanelSkandiaScreen()">← Volver al demo</span>
+  </div>
+</div>
+
+</body>
+</html>
